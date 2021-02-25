@@ -1,6 +1,6 @@
 ## Introduction
 
-This article discusses the configuration and usage of a self-hosted MQTT broker.
+This article discusses the configuration and usage of a self-hosted MQTT broker. It was originally targeted at BulletGCSS, but the wiki there does not accept public contributions ... 
 
 There are a number of reasons for considering using a self-hosted broker:
 
