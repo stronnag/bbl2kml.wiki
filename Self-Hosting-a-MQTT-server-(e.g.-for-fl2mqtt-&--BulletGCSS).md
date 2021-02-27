@@ -228,7 +228,7 @@ Note that if you are using `mosquitto` websockets with Mozilla Firefox, it is ad
 
 ### TLS / SSL Options
 
-If you have a public facing server, it is recommended that you use [Let's Encrypt](https://letsencrypt.org/) certificates. Note that as the server certificate and key should only be readable by the `mosquitto` user, it may be necessary to copy the system files into the `certs` directory and adjust permissions accordingly, for example (for both the mqtts: and wss: configurations), usiong standard Let's Encrypt names:
+If you have a public facing server, it is recommended that you use [Let's Encrypt](https://letsencrypt.org/) certificates. Note that as the server certificate and key should only be readable by the `mosquitto` user, it may be necessary to copy the system files into the `certs` directory and adjust permissions accordingly, for example (for both the mqtts: and wss: configurations), using standard Let's Encrypt names:
 
 ```
 certfile /etc/mosquitto/certs/fullchain.pem
@@ -236,3 +236,56 @@ keyfile /etc/mosquitto/certs/privkey.pem
 ```
 
 For internal testing, self signed certificates are adequate. In order to use the BulletGCSS web application without the browser getting upset with you, it is recommended that you generate your on CA certificate as well as server certificate / key and add the generated CA certificate to the system store on client systems. There are numerous guides on doing this with `openssl` on the internet, or ask in the Telegram channel.
+
+### Passwords and Access Control Lists (ACLs)
+
+Some brief notes on passwords and ACLs. If you're self hosting, and exposed to the internet (vice a private test network), you probably want to add password access (and / or ACLs). There are a number of possibilites:
+
+* You have no access controls; or
+* You have password access and no anonymous users; or
+* You have (privileged) password access uses and limited anonymous access
+
+We'll discuss them all (did I say brief?).
+
+#### Passwords
+
+The password file is managed by the `mosquitto_passwd` application. The easiest way to generate an *initial* encrypted password file is the generate the file in plain text and use  `mosquitto_passwd -U' to update it to an encrypted file, for example, for the user `mimi` with password `frozenpaw`:
+
+```
+# cat pwfile
+mimi:frozenpaw
+## Now encrypt it
+# mosquitto_passwd -U pwfile
+# cat pwfile
+mimi:$7$101$AA10ftcEp9thwEDV$Nt8qTuEgqu+JXMGe4giy25D3sdql4mnLqHNyDo2lh1g6AHUDVk+Te/Xm7f6keWk7JVOcPh0criEwKb5tpBhoQQ==
+```
+If we set `allow_anonymous false`, then the only user permitted is `mimi`. If we set `allow_anonymous true`, then anyone can still access our MQTT broker, and giving `mimi` a password was somewhat pointless ... unless we combine it with ACLs.
+
+#### ACLs
+
+We can define access control in an ACL file; there's numerous guides on the internet, this is just a quick flyby.
+```
+# cat aclfile
+# Anyone, even anonymous, can read 'test'
+topic read test
+
+# Give mimi full access to everything ('#' is the wildcard)
+user mimi
+topic readwrite #
+```
+#### Password / ACL configuration
+
+The final state of `conf.d/00_general.conf` looks like:
+```
+allow_anonymous true
+#allow_anonymous false
+password_file /etc/mosquitto/pwfile
+acl_file /etc/mosquitto/aclfile
+```
+Anonymous users can access the `test` topic, `mimi` can publish and subscribe to any topic.
+
+ 
+
+
+ 
+
