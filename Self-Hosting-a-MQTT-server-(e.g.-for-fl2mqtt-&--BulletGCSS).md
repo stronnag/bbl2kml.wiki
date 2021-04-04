@@ -30,7 +30,7 @@ The rest of the article discusses the installation, configuration and usage of t
 
 >Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers.
 
->The MQTT protocol provides a lightweight method of carrying out messaging using a publish/subscribe model. This makes it suitable for Internet of Things messaging such as with low power sensors or mobile devices such as phones, embedded computers or microcontrollers.
+>The MQTT protocol provides a lightweight method of carrying out messaging using a publish/subscribe model. This makes it suitable for Internet of Things messaging such as with low power sensors or mobile devices such as phones, embedded computers or micro-controllers.
 
 [Mosquitto](https://mosquitto.org/) is available for all common operating systems (most Linux distributions, MacOS, Microsoft Windows, FreeBSD etc.). [Mosquitto](https://mosquitto.org/) provides binaries from [their download page](https://mosquitto.org/download/).  Linux / *BSD users should use their distro installation tools (apt, dnf, pacman, pkg etc.). On MacOS, it is recommended to use `homebrew`.
 
@@ -144,7 +144,7 @@ listener 1883
 
 #### `20_websockets.conf`
 
-This file defines the port and protocol for unencrypted websockets.  Port (8080) is your choice.
+This file defines the port and protocol for non-encrypted websockets.  Port (8080) is your choice.
 
 ```
 # cat conf.d/20_websocket.conf
@@ -235,11 +235,11 @@ certfile /etc/mosquitto/certs/fullchain.pem
 keyfile /etc/mosquitto/certs/privkey.pem
 ```
 
-For internal testing, self signed certificates are adequate. In order to use the BulletGCSS web application without the browser getting upset with you, it is recommended that you generate your on CA certificate as well as server certificate / key and add the generated CA certificate to the system store on client systems. There are numerous guides on doing this with `openssl` on the internet, or ask in the Telegram channel.
+For internal testing, self signed certificates are adequate. In order to use the BulletGCSS web application without the browser getting upset with you, it is recommended that you generate your own CA certificate as well as server certificate / key and add the generated CA certificate to the system store on client systems. There are numerous guides on doing this with `openssl` on the internet, or ask in the Telegram channel.
 
 ### Passwords and Access Control Lists (ACLs)
 
-Some brief notes on passwords and ACLs. If you're self hosting, and exposed to the internet (vice a private test network), you probably want to add password access (and / or ACLs). There are a number of possibilites:
+Some brief notes on passwords and ACLs. If you're self hosting, and exposed to the internet (vice a private test network), you probably want to add password access (and / or ACLs). There are a number of possibilities:
 
 * You have no access controls; or
 * You have password access and no anonymous users; or
@@ -249,7 +249,7 @@ We'll discuss them all (did I say brief?).
 
 #### Passwords
 
-The password file is managed by the `mosquitto_passwd` application. The easiest way to generate an *initial* encrypted password file is the generate the file in plain text and use  `mosquitto_passwd -U' to update it to an encrypted file, for example, for the user `mimi` with password `frozenpaw`:
+The password file is managed by the `mosquitto_passwd` application. The easiest way to generate an *initial* encrypted password file is the generate the file in plain text and use  `mosquitto_passwd -U` to update it to an encrypted file, for example, for the user `mimi` with password `frozenpaw`:
 
 ```
 # cat pwfile
