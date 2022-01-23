@@ -1,3 +1,5 @@
+## Sample Configuration File
+
 There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration file below. This may be used as a template for your own file, located as (OS dependent):
 
 * `~/.config/fl2x/config.json`  (Most OS)
@@ -17,7 +19,8 @@ There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration fi
    "rssi" : false,
    "split-time" : 120,
    "type" : 0,
-   "visibility" : 0
+   "visibility" : 0,
+   "max-wp" : 120
 }
 ```
 
@@ -36,3 +39,26 @@ Notes:
   - Missing comma after a (not final) entry
   - Comma after the final entry
   - Missing curly bracket(s)
+
+### Windows Path
+
+In order to have a sane setup for Windows drag and drop for both `blackbox_decode` and `flightlog2kml`, one strategy might be to have the required applications in a single directory, for example, `C:\Users\win11\fl2x\bin`. 
+
+In order that `blackbox_decode` is found by `flightlog2kml` regardless of how it is invoked (d'n'd, command line etc.), then set the location in the configuration file,  `%APPDATA%\fl2x\config.json`, either using escaped Windows back-slashes or POSIX slashes.
+
+Windows Path separator
+```
+{
+ "blackbox-decode" : "C:\\Users\\win11\\fl2x\\bin\\blackbox_decode.exe"
+}
+```
+or
+
+POSIX Path separator
+```
+{
+ "blackbox-decode" : "/Users/win11/fl2x/bin/blackbox_decode.exe"
+}
+```
+
+ 
