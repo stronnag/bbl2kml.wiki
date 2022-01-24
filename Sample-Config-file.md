@@ -42,7 +42,7 @@ Notes:
 
 ### Windows Path
 
-In order to have a sane setup for Windows drag and drop for both `blackbox_decode` and `flightlog2kml`, one strategy might be to have the required applications in a single directory, for example, `C:\Users\win11\fl2x\bin`. 
+In order to have a sane setup for Windows drag and drop for both `blackbox_decode` and `flightlog2kml`, one strategy might be to have the required applications in a single directory, for example, `C:\Users\win11\fl2x\bin` (i.e. the user name is `win11`). 
 
 In order that `blackbox_decode` is found by `flightlog2kml` regardless of how it is invoked (d'n'd, command line etc.), then set the location in the configuration file,  `%APPDATA%\fl2x\config.json`, either using escaped Windows back-slashes or POSIX slashes.
 
