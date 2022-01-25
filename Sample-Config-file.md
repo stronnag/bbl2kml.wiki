@@ -24,7 +24,8 @@ There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration fi
 }
 ```
 
-The above values are the defaults; there's no need to include them unless you need to change them.
+The above values are the defaults; there's no need to include them unless you need to change them. If you'd also like a colour-coded efficiency plot, set   `efficiency` to `true. All the options (and defaults) can be seen by `flightlog2kml --help`.
+  
 
 Notes:
 
