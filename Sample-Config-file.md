@@ -3,7 +3,7 @@
 There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration file below. This may be used as a template for your own file, located as (OS dependent):
 
 * `~/.config/fl2x/config.json`  (Most OS)
-* `%APPDATA%\fl2x\config.json`  (Microsoft Windows)  
+* `%LOCALAPPDATA%\fl2x\config.json`  (Microsoft Windows)  
 
 ```
 {
