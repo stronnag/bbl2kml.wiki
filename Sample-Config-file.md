@@ -20,12 +20,19 @@ There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration fi
    "split-time" : 120,
    "type" : 0,
    "visibility" : 0,
-   "max-wp" : 120
+   "max-wp" : 120,
+   "attributes" : ""
 }
 ```
 
 The above values are the defaults; there's no need to include them unless you need to change them. If you'd also like a colour-coded efficiency plot, set   `efficiency` to `true`. All the options (and defaults) can be seen by `flightlog2kml --help`.
-  
+
+`attributes` is a post-v0.13.0 feature (also post [fl2xui](https://github.com/stronnag/fl2xui) v0.0.7),  a punctuation separated string representing additional attributes to be plotted, for example:
+```
+effic,speed,altitude,battery
+```
+Note that `effic` (efficiency) effectively obsoletes the `efficiency` key, which remains for backwards compatibility.
+
 
 Notes:
 
