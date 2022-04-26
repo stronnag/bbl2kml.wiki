@@ -21,7 +21,9 @@ There is a sample `flightlog2kml` / `fl2mqtt` / `fl2ltm` sample configuration fi
    "type" : 0,
    "visibility" : 0,
    "max-wp" : 120,
-   "attributes" : ""
+   "attributes" : "",
+   "fast-is-red" : false,
+   "low-is-red" : false
 }
 ```
 
@@ -33,6 +35,11 @@ effic,speed,altitude,battery
 ```
 Note that `effic` (efficiency) effectively obsoletes the `efficiency` key, which remains for backwards compatibility.
 
+You can specify the full path to `blackbox_decode` in the configuration file, so to perhaps differentiate between the INAV / βF variants, rename the inav version to `inav_blackbox_decode` and set the value in the configuration file.
+
+```
+   "blackbox-decode" : "inav_blackbox_decode",
+```
 
 Notes:
 
