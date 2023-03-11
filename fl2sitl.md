@@ -238,10 +238,10 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Sample Visualisation Images
 
-### Start of mission
+### Soon after start of mission
 
 ![Start](images/start_sitl.png)
 
-### End of mission (after Failsafe, RTH, Cruise Mode)
+### Near the end of log (after WP, Failsafe, PH, RTH and Cruise Modes)
 
 ![End](images/end_sitl.png)
