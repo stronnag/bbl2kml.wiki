@@ -51,9 +51,83 @@ Please note that:
 
 `fl2sitl` opens the X-plane protocol UDP port and starts `INAV_SITL`, with default values from the configuration file.
 
+## Runtime behaviours
+
+### `fl2sitl`
+
+Once executed, `fl2sitl`
+
+* Creates the X-Plane protocol socket
+* Invokes `INAV_SITL` with parameters from the configuration file
+* Creates the `MSP-RX` socket (`UART2`)
+* Starts the BBL reader
+* Waits the SITL FC to be ready to arm
+* Prompts the user to arm the SITL FC
+* Once the SITL FC is armed:
+  - Updates the SITL with sensor data from the BBL
+  - Updates the MSP-RX with stick data
+  - Updates the MSP-RX with RSSI
+
+### Visualisation or analysis tool
+
+Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevent mission is loaded into the 'SITL' via the SITL's UART1 MSP port. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
+
+### Command Keys
+
+The user controls the arming behaviour of the SITL via keypresses in `fl2sitl`.
+
+* `A`, `a` : Arm the SITL FC
+* `U` : Disarm the SITL FC
+* `Q`, Ctrl-C : Quits `fl2sitl` (and disarms if necessary).
+
+### Sample Session
+
+The following sequence illustrates a sample session. Note that:
+
+* After `******** Opened RX **************`, `fl2sitl` will interrogate the SITL (via UART2) to get the switch settings and other necessary settings.
+* At `** Ready to arm (Press 'A' to arm) **`, the user connected `mwp` to `tcp://127.0.0.1:5760` (SITL UART1). Note that at this stage,
+ - The user restored the previously saved mission from EEPROM (or loaded the mission if not stored)
+ - The user noted that the altitude had settled; this often takes c 10 seconds.
+* The user pressed `A` to instruct `fl2sitl` to "arm" the SITL via the arming switch.
+* The SITL "flys" the flight, using sensor and stick data supplied by `fl2sitl` from the Blackbox log.
+* At the end of log, the SITL FC is disarmed and the SITL closed down.
+* `fl2sitl` exits
+
+```
+$ fl2sitl LOG00031.TXT
+Firmware : INAV 2.6.1 (5510259e) OMNIBUSF4PRO of May  7 2021 14:19:33
+Size     : 29.48 MB
+Log      : LOG00031.TXT / 1
+Flight   :  on 2021-05-24 14:07:28
+INAV 6.0.0 SITL
+[SYSTEM] Init...
+[SIM] Waiting for connection...
+[fl2sitm] 14:46:18 Failed to open RX dial tcp 127.0.0.1:5761: connect: connection refused
+[fl2sitm] 14:46:19 Failed to open RX dial tcp 127.0.0.1:5761: connect: connection refused
+[SIM] Connection with X-Plane successfully established.
+[EEPROM] Loaded '/home/jrh/sitl-eeproms/fw-eeprom.bin' (32768 of 32768 bytes)
+[SOCKET] Bind TCP port 5760 to UART1
+[SOCKET] Bind TCP port 5761 to UART2
+[SOCKET] 127.0.0.1 connected to UART2
+[fl2sitm] 14:46:19 ******** Opened RX **************
+[fl2sitm] 14:46:20 INAV v6.0.0 SITL (e1cbf965) API 2.5
+[fl2sitm] 14:46:20 "BenchyMcTesty"
+[fl2sitm] 14:46:24 ** Ready to arm (Press 'A' to arm) **
+[SOCKET] 127.0.0.1 connected to UART1
+[fl2sitm] 14:47:05 Armed
+[fl2sitm] 15:01:14 Disarming ...
+[fl2sitm] 15:01:15 Cleanup ...
+[fl2sitm] 15:01:17 Done
+[fl2sitm] 15:01:17 Serial Read EOF
+```
+
+Example images from the visualisation are provided below.
+
+## Configuration
+
 ### `fl2sitl` Configuration File
 
-The configuration file should be in the OS specific canonical directory for user configuration files in a `fl2x` subdirectory (so `$HOME/.config/fl2x` for POSIX platforms and `$LOCALAPPDATA/fl2x` on Windows).
+The configuration file should be in the OS specific canonical directory for user configuration files in a `fl2x` subdirectory (so `$HOME/.config/fl2x` for POSIX platforms and `$LOCALAPPDATA/fl2x` on Windows). The file is named `fl2sitl.conf`.
 
 The following keys are recognised. Blank lines and lines starting with `;` or `#` are ignored.
 
@@ -63,7 +137,10 @@ The following keys are recognised. Blank lines and lines starting with `;` or `#
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
 * `simport` :
 
+For example:
+
 ```
+$ cat $HOME/.config/fl2x/fl2sitl.conf
 # SITL-sim settings
 
 sitl = inav_6.0.0_SITL
@@ -72,6 +149,8 @@ default-eeprom = fw-eeprom.bin
 simport = 49000
 simip = 127.0.0.1
 ```
+
+Environment variables will be expanded for `sitl` and `eeprom-path` as required.
 
 ### SITL Configuration
 
@@ -146,3 +225,21 @@ The following diagram shows the relationship between the Blackbox log file, `bla
                          |                              |
                          +------------------------------+
 ```
+
+## Installation
+
+From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prior to that, it was necessary to install from source.
+
+* Clone [the bbl2kml repository](https://github.com/stronnag/bbl2kml.git)
+* `cd bbl2kml`
+* Follow the [build instructions](https://stronnag.github.io/bbl2kml/#build-and-install)
+
+## Sample Visualisation Images
+
+### Start of mission
+
+![Start](images/start_sitl.png)
+
+### End of mission (after Failsafe, RTH, Cruise Mode)
+
+![End](images/end_sitl.png)
