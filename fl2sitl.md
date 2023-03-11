@@ -253,7 +253,9 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Other Notes
 
-The INAV SITL runs on Linux (at least x86_64 and aarch64) and Windows. `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
+The INAV SITL runs outof the box on Linux (at least x86_64 and aarch64) and Windows. It is easily built on FreeBSD if a few required standard headers are added (avoiding GCC-isms).
+
+`fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
 The INAV SITL requires `gcc` for compilation.
 
