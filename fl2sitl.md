@@ -49,7 +49,8 @@ Please note that:
 * All options are indeed optional
   - `--eeprom` may to used to override the default set in the configuration file
   - `--index` is required for BBL files containing multiple logs
-  - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03)
+  - `--verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice.
+  - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03) and requires qud-dotted IP addresses (vice host names).
 
 `fl2sitl` opens the X-plane protocol UDP port and starts `INAV_SITL`, with default values from the configuration file.
 
@@ -80,7 +81,7 @@ The user controls the arming behaviour of the SITL via keypresses in `fl2sitl`.
 
 * `A`, `a` : Arm the SITL FC
 * `U` : Disarm the SITL FC
-* `Q`, Ctrl-C : Quits `fl2sitl` (and disarms if necessary).
+* `Q`, `q`, Ctrl-C : Quits `fl2sitl` (and disarms if necessary).
 
 ### Sample Session
 
@@ -245,3 +246,9 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 ### Near the end of log (after WP, Failsafe, PH, RTH and Cruise Modes)
 
 ![End](images/end_sitl.png)
+
+## Other Notes
+
+The INAV SITL runs on Linux and Windows. `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
+
+The INAV SITL requires `gcc` for compilation.
