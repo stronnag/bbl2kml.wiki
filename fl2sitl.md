@@ -4,7 +4,7 @@
 
 ## Overview
 
-fl2sitl is a "shim" that sits between a blackbox file / `backbox_decode` and the INAV SITL (Software in the loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
+`fl2sitl` is a "shim" that sits between a blackbox file / `backbox_decode` and the INAV SITL (Software in the loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
 
 Tools such as:
 * [MWP](https://github.com/stronnag/mwptools) (Somewhat pointless as MWP provides somewhat better BBL visualisation directly)
