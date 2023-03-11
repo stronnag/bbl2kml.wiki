@@ -4,25 +4,25 @@
 
 ## Overview
 
-fl2sitl is a "shim" that sits between a blackbox / `backbox_decode` and the INAV SITL (Software in the loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
+fl2sitl is a "shim" that sits between a blackbox file / `backbox_decode` and the INAV SITL (Software in the loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
 
 Tools such as:
 * [MWP](https://github.com/stronnag/mwptools) (Somewhat pointless as MWP provides somewhat better BBL visualisation directly)
 * [INAV Configurator](https://github.com/iNavFlight/inav-configurator)
-* Any other visualisation / amalysis tool that understands MSP
+* Any other visualisation / analysis tool that understands MSP
 
 Please note that the INAV SITL is currently under active development (but is quite stable), it is planned to be merged into INAV for INAV 6.1. Currently, it is necessary to obtain it from the [developers repository](https://github.com/Scavanger/inav/blob/SITL). It is well documented.
 
 Note that as the visualisation is driven by the SITL, it is necessary for the SITL to be provided with all the information it needs to 'fly' the vehicle effectively. For example, if the BBL contains a WP mission, the mission must be loaded into the SITL before the 'vehicle' is armed.
 This is described in some [more detail](#runtime-behaviours).
 
-As the SITL is being driven from a Blackbox log (with predetermined outcome), the need for a mission file for WP flights is important; otherwise, once WP mode is commanded, the SITL FC will enter "missing mission" procedure (RTH), and then get confused as the sensors indicate a different outcome.
+**Important** : As the SITL is being driven from a Blackbox log (with predetermined outcome), the need for a mission file for WP flights is significant; otherwise, once WP mode is commanded, the SITL FC will enter "missing mission" procedure (RTH), and then get confused as the sensors indicate a different outcome.
 
 ## Usage
 
 **fl2sitl** is a terminal / command line application. It must be run from a shell terminal (`*sh` on POSIX platforms,  `cmd` or `powershell` on Windows). It requires:
 
-* A [configuration file](#configuration))
+* A [configuration file](#configuration)
 * The name of a BBL file
 
 ```
@@ -46,13 +46,13 @@ Usage of fl2sitl [options] file...
 
 Please note that:
 
-* All options are indeed optional
-  - `--eeprom` may to used to override the default set in the configuration file
+* All options are optional
+  - `--eeprom` may to used to override the default set in the [configuration file](#configuration).
   - `--index` is required for BBL files containing multiple logs
   - `--verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice.
-  - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03) and requires qud-dotted IP addresses (vice host names).
+  - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03) and requires quad-dotted IP addresses (vice host names).
 
-`fl2sitl` opens the X-plane protocol UDP port and starts `INAV_SITL`, with default values from the configuration file.
+`fl2sitl` opens the Xplane protocol UDP port and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
 
 ## Runtime behaviours
 
@@ -60,10 +60,11 @@ Please note that:
 
 Once executed, `fl2sitl`
 
-* Creates the X-Plane protocol socket
-* Invokes `INAV_SITL` with parameters from the configuration file
-* Creates the `MSP-RX` socket (`UART2`)
+* Creates the Xplane protocol socket
+* Invokes `INAV_SITL` with parameters from the [configuration file](#configuration).
+* Creates the `MSP-RX` TCP socket (`UART2`)
 * Starts the BBL reader
+* Obtains switch settings from the SITL FC
 * Waits the SITL FC to be ready to arm
 * Prompts the user to arm the SITL FC
 * Once the SITL FC is armed:
@@ -73,15 +74,15 @@ Once executed, `fl2sitl`
 
 ### Visualisation or analysis tool
 
-Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevent mission is loaded into the 'SITL' via the SITL's UART1 MSP port. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
+Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevant mission is loaded into the 'SITL' via the SITL's UART1 MSP port. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
 
 ### Command Keys
 
-The user controls the arming behaviour of the SITL via keypresses in `fl2sitl`.
+The user controls the behaviour via key-presses in `fl2sitl`.
 
 * `A`, `a` : Arm the SITL FC
 * `U` : Disarm the SITL FC
-* `Q`, `q`, Ctrl-C : Quits `fl2sitl` (and disarms if necessary).
+* `Q`, `q`, Ctrl-C : Quits `fl2sitl` (and disarms if necessary), terminates the SITL.
 
 ### Sample Session
 
@@ -124,6 +125,10 @@ INAV 6.0.0 SITL
 [fl2sitm] 15:01:17 Serial Read EOF
 ```
 
+* `[fl2sitl]` prefix indicates `fl2sitl` specific messages.
+* `INAV 6.0.0 SITL`, `[SYSTEM]`, `[SIM]` `[EEPROM]` and other capitalised / bracketed messages are from the SITL.
+* Other, non-prefixed message are from generic `fl2x` log reading
+
 Example images from the visualisation are [provided](#sample-visualisation-images).
 
 ## Configuration
@@ -157,7 +162,7 @@ Environment variables will be expanded for `sitl` and `eeprom-path` as required.
 
 ### SITL Configuration
 
-The SITL `eeprom` must be configured to support this replay architecture. As you can have multiple EEPROMS, you may wish to have a specific EEPROM for use with `fl2sitl`, as it requires specific settings that may not the compatible with otheruse cases (e.g. with a real TX or joystick.
+The SITL "eeprom" must be configured to support the replay requirement. As you can have multiple EEPROMS, you may wish to have a specific EEPROM for use with `fl2sitl`, as it requires specific settings that may not the compatible with other use cases (e.g. with a real TX or joystick.
 
 The following settings are known to work:
 
@@ -252,3 +257,5 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 The INAV SITL runs on Linux and Windows. `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
 The INAV SITL requires `gcc` for compilation.
+
+If `fl2sitl` is unable to exit cleanly (due to some situation the developer has failed to anticipate), it may be necessary to kill both `fl2sitl` and the INAV SITL, and then `reset` the terminal if it is in raw mode.
