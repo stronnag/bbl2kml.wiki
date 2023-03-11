@@ -90,8 +90,8 @@ The following sequence illustrates a sample session. Note that:
 
 * After `******** Opened RX **************`, `fl2sitl` will interrogate the SITL (via UART2) to get the switch settings and other necessary settings.
 * At `** Ready to arm (Press 'A' to arm) **`, the user connected `mwp` to `tcp://127.0.0.1:5760` (SITL UART1). Note that at this stage,
- - The user restored the previously saved mission from EEPROM (or loaded the mission if not stored)
- - The user noted that the altitude had settled; this often takes c 10 seconds.
+  - The user restored the previously saved mission from EEPROM (or loaded the mission if not stored)
+  - The user noted that the altitude had settled; this often takes c 10 seconds.
 * The user pressed `A` to instruct `fl2sitl` to "arm" the SITL via the arming switch.
 * The SITL "flys" the flight, using sensor and stick data supplied by `fl2sitl` from the Blackbox log.
 * At the end of log, the SITL FC is disarmed and the SITL closed down.
@@ -140,7 +140,6 @@ The configuration file should be in the OS specific canonical directory for user
 The following keys are recognised. Blank lines and lines starting with `;` or `#` are ignored.
 
 * `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
-
 * `eeprom-path` : The path to find eeproms.
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
 * `simport` :
