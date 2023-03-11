@@ -49,45 +49,35 @@ Please note that:
   - `--index` is required for BBL files containing multiple logs
   - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03)
 
+`fl2sitl` opens the X-plane protocol UDP port and starts `INAV_SITL`, with default values from the configuration file.
 
-## Architecture
+### `fl2sitl` Configuration File
 
-The following diagram shows the relationship between the BBL, `blackbox_decode`, `fl2sitl`, `inav_SITL` and the visualisation.
+The configuration file should be in the OS specific canonical directory for user configuration files in a `fl2x` subdirectory (so `$HOME/.config/fl2x` for POSIX platforms and `$LOCALAPPDATA/fl2x` on Windows).
+
+The following keys are recognised. Blank lines and lines starting with `;` or `#` are ignored.
+
+* `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
+
+* `eeprom-path` : The path to find eeproms.
+* `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
+* `simport` :
 
 ```
-+------------------+
-|   Blackbox Log   |
-+--------+---------+     +------------------------------+
-         |               |                              |
- +-------v-------+       |            fl2sitl           |
- |               |  CSV  |                              |
- |blackbox_decode+------>|                              |
- |               |(pipe) |                              |
- +---------------+       |  +------+        +-------+   |
-                         |  |  UDP |        |  TCP  |   |   +-------------------+
-                         +--+---+--+--------+-+---^-+---+   |   Visualisation   |
-                                |             |   |         |                   |
-                   X-Plane      |        MSP  |   |  MSP    |        MWP        |
-               Sensor Procotcol |       Status|   | TX/RX   | INAV Configurator |
-                                |             |   |         |Some other MSP tool|
-                         +--+---v--+--------+-v---+-+---+   |                   |
-                         |  |  UDP |        |  TCP  |   |   +---------^---------+
-                         |  +------+        | UART2 |   |             |
-                         |                  +-------+   |             |
-                         |                              |             |
-                         |                      +-------+             |
-                         |         INAV_SITL    |  TCP  |             |
-                         |                      | UART1 +-------------+
-                         |                      +-------+
-                         |                              |
-                         +------------------------------+
+# SITL-sim settings
+
+sitl = inav_6.0.0_SITL
+eeprom-path = $HOME/sitl-eeproms
+default-eeprom = fw-eeprom.bin
+simport = 49000
+simip = 127.0.0.1
 ```
 
 ### SITL Configuration
 
 The SITL `eeprom` must be configured to support this replay architecture. As you can have multiple EEPROMS, you may wish to have a specific EEPROM for use with `fl2sitl`, as it requires specific settings that may not the compatible with otheruse cases (e.g. with a real TX or joystick.
 
-The following settings are recommended:
+The following settings are known to work:
 
 ```
 # features
@@ -116,7 +106,7 @@ set align_mag = CW270FLIP
 
 set nav_extra_arming_safety = ALLOW_BYPASS
 
-# After the first usage, this saves much time
+# After the first usage, this saves startup time (c. 15 seconds)
 set init_gyro_cal = OFF
 ```
 
@@ -124,24 +114,35 @@ Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RX defa
 
 Having the required modes set is important, as `fl2sitl` needs to send switch settings to the `inav_SITL` as flight modes (from the BBL) are transposed into switch settings (with are then sent to the SITL as `MSP RC` TX values).
 
-## `fl2sitl` Configuration File
+## Architecture
 
-The configuration file should be in the OS specific canonical directory for user configuration files in a `fl2x` subdirectory (so `$HOME/.config/fl2x` for POSIX platforms and `$LOCALAPPDATA/fl2x` on Windows).
-
-The following keys are recognised. Blank lines and lines starting with `;` or `#` are ignored.
-
-* `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
-
-* `eeprom-path` : The path to find eeproms.
-* `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
-* `simport` :
+The following diagram shows the relationship between the Blackbox log file, `blackbox_decode`, `fl2sitl`, `inav_SITL` and the visualisation.
 
 ```
-# SITL-sim settings
-
-sitl = inav_6.0.0_SITL
-eeprom-path = $HOME/sitl-eeproms
-default-eeprom = fw-eeprom.bin
-simport = 49000
-simip = 127.0.0.1
++------------------+
+|   Blackbox Log   |
++--------+---------+     +------------------------------+
+         |               |                              |
+ +-------v-------+       |            fl2sitl           |
+ |               |  CSV  |                              |
+ |blackbox_decode+------>|                              |
+ |               |(pipe) |                              |
+ +---------------+       |  +------+        +-------+   |
+                         |  |  UDP |        |  TCP  |   |   +-------------------+
+                         +--+---+--+--------+-+---^-+---+   |   Visualisation   |
+                                |             |   |         |                   |
+                   X-Plane      |        MSP  |   |  MSP    |        MWP        |
+               Sensor Procotcol |       Status|   | TX/RX   | INAV Configurator |
+                                |             |   |         |Some other MSP tool|
+                         +--+---v--+--------+-v---+-+---+   |                   |
+                         |  |  UDP |        |  TCP  |   |   +---------^---------+
+                         |  +------+        | UART2 |   |             |
+                         |                  +-------+   |             |
+                         |                              |             |
+                         |                      +-------+             |
+                         |         INAV_SITL    |  TCP  |             |
+                         |                      | UART1 +-------------+
+                         |                      +-------+
+                         |                              |
+                         +------------------------------+
 ```
