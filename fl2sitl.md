@@ -36,6 +36,10 @@ Usage of fl2sitl [options] file...
     	Sampling Interval (ms) (default 100)
   -listen string
     	Listening port (default ":49000")
+  -nostart
+    	Don't start the SITL
+  -rebase string
+    	rebase all positions on lat,lon
   -txport int
     	host:port for serial TX (default 5761)
   -verbose int
