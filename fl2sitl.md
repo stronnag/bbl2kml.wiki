@@ -36,8 +36,8 @@ Usage of fl2sitl [options] file...
     	Sampling Interval (ms) (default 100)
   -listen string
     	Listening port (default ":49000")
-  -txport string
-    	host:port for serial TX (default "127.0.0.1:5761")
+  -txport int
+    	host:port for serial TX (default 5761)
   -verbose int
     	Verbosity
   -version
@@ -253,7 +253,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Other Notes
 
-The INAV SITL runs outof the box on Linux (at least x86_64 and aarch64) and Windows. It is easily built on FreeBSD if a few required standard headers are added (avoiding GCC-isms).
+The INAV SITL runs out of the box on Linux (at least x86_64 and aarch64) and Windows. It is easily built on FreeBSD if a few required standard headers are added (i.e. avoiding GCC-isms). Unfortunately, it will not build with Clang.
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
