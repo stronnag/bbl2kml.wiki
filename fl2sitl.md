@@ -157,8 +157,15 @@ $ cat $HOME/.config/fl2x/fl2sitl.conf
 sitl = inav_6.0.0_SITL
 eeprom-path = $HOME/sitl-eeproms
 default-eeprom = fw-eeprom.bin
-simport = 49000
-simip = 127.0.0.1
+
+#failmode = nopulse / ignore / Throttle value
+failmode = 800
+
+# SITL dependent, alas
+simip = localhost
+# Until inav-sitl PR#17 is merged (or you build it yourself), you need instead:
+#simport = 49000
+#simip=127.0.0.1
 ```
 
 Environment variables will be expanded for `sitl` and `eeprom-path` as required.
