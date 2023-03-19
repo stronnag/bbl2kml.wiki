@@ -36,10 +36,14 @@ Usage of fl2sitl [options] file...
     	Sampling Interval (ms) (default 100)
   -listen string
     	Listening port (default ":49000")
+  -mission string
+    	Optional mission file name
+  -mission-index int
+    	Optional mission file index
   -nostart
     	Don't start the SITL
   -rebase string
-    	rebase all positions on lat,lon
+    	rebase all positions on lat,lon[,alt]
   -txport int
     	host:port for serial TX (default 5761)
   -verbose int
@@ -51,9 +55,10 @@ Usage of fl2sitl [options] file...
 Please note that:
 
 * All options are optional
-  - `--eeprom` may to used to override the default set in the [configuration file](#configuration).
-  - `--index` is required for BBL files containing multiple logs
-  - `--verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice.
+  - `-eeprom` may to used to override the default set in the [configuration file](#configuration).
+  - `-index` is required for BBL files containing multiple logs
+  - `-verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice, otherwise 3 is useful.
+  - `-mission` and `-mission-index` will load a (multi) mission into the SITL.
   - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03) and requires quad-dotted IP addresses (vice host names).
 
 `fl2sitl` opens the Xplane protocol UDP port and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
@@ -78,7 +83,7 @@ Once executed, `fl2sitl`
 
 ### Visualisation or analysis tool
 
-Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevant mission is loaded into the 'SITL' via the SITL's UART1 MSP port. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
+Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevant mission is loaded into the 'SITL' via the SITL's UART1 MSP port, either with `-mission` or externally with `mwp` / `impload` / `INAVConfigurator` etc. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
 
 ### Command Keys
 
@@ -205,6 +210,9 @@ set nav_extra_arming_safety = ALLOW_BYPASS
 
 # After the first usage, this saves startup time (c. 15 seconds)
 set init_gyro_cal = OFF
+
+## In order for recovery from FAILSAFE to be recognised reliably
+set failsafe_stick_threshold = 0
 ```
 
 Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RX default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
