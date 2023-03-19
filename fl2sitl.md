@@ -11,7 +11,7 @@ Tools such as:
 * [INAV Configurator](https://github.com/iNavFlight/inav-configurator)
 * Any other visualisation / analysis tool that understands MSP
 
-Please note that the INAV SITL is currently under active development (but is quite stable), it is planned to be merged into INAV for INAV 6.1. Currently, it is necessary to obtain it from the [developers repository](https://github.com/Scavanger/inav/blob/SITL). It is well documented.
+Please note that the INAV SITL is currently under active development (but is quite stable), it is planned to be merged into INAV for INAV 6.1. Currently, it is necessary to obtain it the source from the [developers repository](https://github.com/Scavanger/inav/blob/SITL). It is well documented. Alternatively, there are binary images for FreeBSD, Linux and Windows in [this fork](https://github.com/stronnag/inav), which also adds some usability fixes benefiting `fl2sim`.
 
 Note that as the visualisation is driven by the SITL, it is necessary for the SITL to be provided with all the information it needs to 'fly' the vehicle effectively. For example, if the BBL contains a WP mission, the mission must be loaded into the SITL before the 'vehicle' is armed.
 This is described in [some more detail](#runtime-behaviours) later.
@@ -276,6 +276,12 @@ The INAV SITL runs out of the box on Linux (at least x86_64 and aarch64) and Win
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL requires `gcc` for compilation.
+The INAV SITL requires `gcc` for compilation. You can find binary images for FreeBSD, Linux and Windows in [this fork](https://github.com/stronnag/inav), which also adds some usability fixes benefiting `fl2sim`.
 
 If `fl2sitl` is unable to exit cleanly (due to some situation the developer has failed to anticipate), it may be necessary to kill both `fl2sitl` and the INAV SITL, and then `reset` the terminal if it is in raw mode.
+
+### FAQs
+
+* `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL.
+* Running a BBL with a mission, WP mode is never reported: Most likely you have failed to upload the mission into the SITL.
+* Running a BBL that includes FAILSAFE, the SITL never reports recovery. : Most likely you have not `set failsafe_stick_threshold = 0`. The BBL does not include the recovery stick movement.
