@@ -277,13 +277,14 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 Executable SITL images for various OS (from INAV release_6.1.0)
 
-| OS / Arch | Image |
-| --------- | ----- |
-| FreeBSD / amd64 | [Executable](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) |
-| Linux / aarch64 | [Executable](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) |
-| Linux / amd64 | [Executable](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) |
-| Linux / riscv64 | [Executable](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) |
-| Windows / amd64 | [Executable](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) |
+| OS / Arch |
+| --------- |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) |
+| [Linux / aarch64](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) |
+| [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) |
+
 ## Other Notes
 
 The INAV SITL runs out of the box on Linux (at least x86_64, Aarch64, RISC-V) as well as FreeBSD and Windows.
