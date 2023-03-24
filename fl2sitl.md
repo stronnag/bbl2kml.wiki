@@ -283,8 +283,7 @@ Executable SITL images for various OS (from INAV release_6.1.0)
 | Linux / aarch64 | [Executable](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) |
 | Linux / amd64 | [Executable](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) |
 | Linux / riscv64 | [Executable](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) |
-| Windows / amd64 | [Executable](assets/SITLs/inav_6.1.0_SITL.w64.zip) |
-
+| Windows / amd64 | [Executable](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) |
 ## Other Notes
 
 The INAV SITL runs out of the box on Linux (at least x86_64, Aarch64, RISC-V) as well as FreeBSD and Windows.
