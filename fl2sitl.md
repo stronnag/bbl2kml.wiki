@@ -11,7 +11,7 @@ Tools such as:
 * [INAV Configurator](https://github.com/iNavFlight/inav-configurator)
 * Any other visualisation / analysis tool that understands MSP
 
-Please note that the INAV SITL is currently under active development (but is quite stable), it is planned to be merged into INAV for INAV 6.1. Currently, it is necessary to obtain it the source from the [developers repository](https://github.com/Scavanger/inav/blob/SITL). It is well documented. Alternatively, there are binary images for FreeBSD, Linux and Windows in [this fork](https://github.com/stronnag/inav), which also adds some usability fixes benefiting `fl2sim`.
+Please note that the INAV SITL has been merged for INAV 6.1.
 
 Note that as the visualisation is driven by the SITL, it is necessary for the SITL to be provided with all the information it needs to 'fly' the vehicle effectively. For example, if the BBL contains a WP mission, the mission must be loaded into the SITL before the 'vehicle' is armed.
 This is described in [some more detail](#runtime-behaviours) later.
@@ -59,7 +59,7 @@ Please note that:
   - `-index` is required for BBL files containing multiple logs
   - `-verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice, otherwise 3 is useful.
   - `-mission` and `-mission-index` will load a (multi) mission into the SITL.
-  - The IP settings are the SITL defaults. Note that the SITL is IPv4 only (as of 2023/03) and requires quad-dotted IP addresses (vice host names).
+  - The IP settings are the SITL defaults.
 
 `fl2sitl` opens the Xplane protocol UDP port and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
 
@@ -98,7 +98,7 @@ The user controls the behaviour via key-presses in `fl2sitl`.
 The following sequence illustrates a sample session. Note that:
 
 * After `******** Opened RX **************`, `fl2sitl` will interrogate the SITL (via UART2) to get the switch settings and other necessary settings.
-* At `** Ready to arm (Press 'A' to arm) **`, the user connected `mwp` to `tcp://127.0.0.1:5760` (SITL UART1). Note that at this stage,
+* At `** Ready to arm (Press 'A' to arm) **`, the user connected `mwp` to `tcp://localhost:5760` (SITL UART1). Note that at this stage,
   - The user restored the previously saved mission from EEPROM (or loaded the mission if not stored)
   - The user noted that the altitude had settled; this often takes c 10 seconds.
 * The user pressed `A` to instruct `fl2sitl` to "arm" the SITL via the arming switch.
@@ -107,25 +107,28 @@ The following sequence illustrates a sample session. Note that:
 * `fl2sitl` exits
 
 ```
-$ fl2sitl LOG00031.TXT
-Firmware : INAV 2.6.1 (5510259e) OMNIBUSF4PRO of May  7 2021 14:19:33
-Size     : 29.48 MB
-Log      : LOG00031.TXT / 1
-Flight   :  on 2021-05-24 14:07:28
-INAV 6.0.0 SITL
+$ fl2sitl  ~/LOG00022.TXT
+Log      : LOG00022.TXT / 1
+Flight   :  on 2020-11-08 14:08:22
+Firmware : INAV 2.3.0 (063ba5a) MATEKF722 of Jan 19 2020 20:20:56
+Size     : 13.50 MB
+INAV 6.1.0 SITL
 [SYSTEM] Init...
 [SIM] Waiting for connection...
-[fl2sitm] 14:46:18 Failed to open RX dial tcp 127.0.0.1:5761: connect: connection refused
-[fl2sitm] 14:46:19 Failed to open RX dial tcp 127.0.0.1:5761: connect: connection refused
+[SOCKET] xplane address = [::1]:49000, fd=0
+[fl2sitm] 16:03:44.565116 Failed to open RX dial tcp [::1]:5761: connect: connection refused
+[fl2sitm] 16:03:44.667118 Failed to open RX dial tcp [::1]:5761: connect: connection refused
 [SIM] Connection with X-Plane successfully established.
 [EEPROM] Loaded '/home/jrh/sitl-eeproms/fw-eeprom.bin' (32768 of 32768 bytes)
-[SOCKET] Bind TCP port 5760 to UART1
-[SOCKET] Bind TCP port 5761 to UART2
-[SOCKET] 127.0.0.1 connected to UART2
-[fl2sitm] 14:46:19 ******** Opened RX **************
-[fl2sitm] 14:46:20 INAV v6.0.0 SITL (e1cbf965) API 2.5
-[fl2sitm] 14:46:20 "BenchyMcTesty"
-[fl2sitm] 14:46:24 ** Ready to arm (Press 'A' to arm) **
+[SOCKET] Bind TCP :: port 5760 to UART1
+[SOCKET] Bind TCP :: port 5761 to UART2
+[SOCKET] ::1 connected to UART2
+[fl2sitm] 16:03:44.768109 ******** Opened RX **************
+[fl2sitm] 16:03:46.396847 INAV v6.1.0 SITL (3949da89) API 2.5
+[fl2sitm] 16:03:46.528840 "BenchyMcTesty"
+[fl2sitm] 16:03:46.616873 ARM;PREARM;ANGLE;HORIZON;TURN ASSIST;HEADING HOLD;CAMSTAB;NAV POSHOLD;LOITER CHANGE;NAV RTH;NAV WP;HOME RESET;GCS NAV;WP PLANNER;MISSION CHANGE;NAV CRUISE;NAV COURSE HOLD;SOARING;NAV ALTHOLD;MANUAL;NAV LAUNCH;SERVO AUTOTRIM;AUTO TUNE;AUTO LEVEL;BEEPER;OSD OFF;BLACKBOX;KILLSWITCH;FAILSAFE;CAMERA CONTROL 1;CAMERA CONTROL 2;CAMERA CONTROL 3;OSD ALT 1;OSD ALT 2;OSD ALT 3;
+[fl2sitm] 16:03:46.616947 RC init done
+[fl2sitm] 16:03:50.288850 ** Ready to arm (Press 'A' to arm) **
 [SOCKET] 127.0.0.1 connected to UART1
 [fl2sitm] 14:47:05 Armed
 [fl2sitm] 15:01:14 Disarming ...
@@ -159,7 +162,7 @@ For example:
 $ cat $HOME/.config/fl2x/fl2sitl.conf
 # SITL-sim settings
 
-sitl = inav_6.0.0_SITL
+sitl = inav_6.1.0_SITL
 eeprom-path = $HOME/sitl-eeproms
 default-eeprom = fw-eeprom.bin
 
@@ -168,7 +171,7 @@ failmode = 800
 
 # SITL dependent, alas
 simip = localhost
-# Until inav-sitl PR#17 is merged (or you build it yourself), you need instead:
+# For older SITL versions, you need instead:
 #simport = 49000
 #simip=127.0.0.1
 ```
@@ -272,7 +275,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Other Notes
 
-The INAV SITL runs out of the box on Linux (at least x86_64 and aarch64) and Windows. It is easily built on FreeBSD if a few required standard headers are added (i.e. avoiding GCC-isms). Unfortunately, it will not build with Clang.
+The INAV SITL runs out of the box on Linux (at least x86_64, Aarch64, RISC-V) as well as FreeBSD and Windows.
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
