@@ -1,7 +1,5 @@
 # fl2sitl
 
-** (WIP) **
-
 ## Overview
 
 `fl2sitl` is a "shim" that sits between a blackbox file / `backbox_decode` and the INAV SITL (Software in the loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
@@ -291,9 +289,7 @@ The INAV SITL runs out of the box on Linux (at least x86_64, Aarch64, RISC-V) as
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL requires `gcc` for compilation. You can find binary images for FreeBSD, Linux and Windows in [this fork](https://github.com/stronnag/inav), which also adds some usability fixes benefiting `fl2sim`.
-
-If `fl2sitl` is unable to exit cleanly (due to some situation the developer has failed to anticipate), it may be necessary to kill both `fl2sitl` and the INAV SITL, and then `reset` the terminal if it is in raw mode.
+The INAV SITL requires `gcc` for compilation.
 
 ### FAQs
 
