@@ -274,20 +274,20 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-Executable SITL images for various OS (from INAV release_6.1.0, 2023-03-28)
+Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-03-28)
 
-| OS / Arch |
-| --------- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) |
-| [Linux / aarch64](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.zst) |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) |
-| [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) |
+| OS / Arch | Notes |
+| --------- | ----- |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) | Built on FreeBSD 13.1, gcc 12.2 |
+| [Linux / aarch64](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) | Built on Arch, gcc 12.2 |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) | Built on Debian 11, gcc 10.2 |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.zst) | Built on Debian 11, gcc 10.2 |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) | Built on Arch, gcc 12.2 |
+| [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) | Built on Windows 10, gcc 11.3 |
 
 ## Other Notes
 
-The INAV SITL runs out of the box on Linux (at least x86_64,ia-32  Aarch64, RISCV64) as well as FreeBSD and Windows (only tested on amd64).
+The INAV SITL runs out of the box on Linux (at least x86_64,ia-32, aarch64, riscv64) as well as FreeBSD and Windows (only tested on amd64).
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
