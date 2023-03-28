@@ -169,6 +169,7 @@ failmode = 800
 
 # SITL dependent, alas
 simip = localhost
+
 # For older SITL versions, you need instead:
 #simport = 49000
 #simip=127.0.0.1
@@ -273,19 +274,20 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-Executable SITL images for various OS (from INAV release_6.1.0)
+Executable SITL images for various OS (from INAV release_6.1.0, 2023-03-28)
 
 | OS / Arch |
 | --------- |
 | [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) |
 | [Linux / aarch64](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) |
 | [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.zst) |
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) |
 | [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) |
 
 ## Other Notes
 
-The INAV SITL runs out of the box on Linux (at least x86_64, Aarch64, RISC-V) as well as FreeBSD and Windows.
+The INAV SITL runs out of the box on Linux (at least x86_64,ia-32  Aarch64, RISCV64) as well as FreeBSD and Windows (only tested on amd64).
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
@@ -293,6 +295,6 @@ The INAV SITL requires `gcc` for compilation.
 
 ### FAQs
 
-* `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL.
+* `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL. This should not happen with the SITLs provided above (`release_6.1.0` from 2023-03-28), now working on 2009 vintage ia32 Intel Atom N270 1.6GHz
 * Running a BBL with a mission, WP mode is never reported: Most likely you have failed to upload the mission into the SITL.
 * Running a BBL that includes FAILSAFE, the SITL never reports recovery. : Most likely you have not `set failsafe_stick_threshold = 0`. The BBL does not include the recovery stick movement.
