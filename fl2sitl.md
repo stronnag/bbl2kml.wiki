@@ -347,7 +347,7 @@ jrh@wol]$ inav_6.1.0_SITL --path ~/sitl-eeproms/fw-eeprom.bin --simip eeyore --s
 INAV 6.1.0 SITL
 [SYSTEM] Init...
 [SIM] Waiting for connection...
-[SOCKET] xplane address = [2a02:8010:6287:0:18b0:85ff:fe48:a70f]:49000, fd=3
+[SOCKET] xplane address = [aaaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb]:49000, fd=3
 [SIM] Connection with X-Plane successfully established.
 [EEPROM] Loaded '/home/jrh/sitl-eeproms/fw-eeprom.bin' (32768 of 32768 bytes)
 [SOCKET] Bind TCP :: port 5760 to UART1
