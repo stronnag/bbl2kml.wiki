@@ -147,12 +147,14 @@ Example images from the visualisation are [provided](#sample-visualisation-image
 
 The configuration file should be in the OS specific canonical directory for user configuration files in a `fl2x` subdirectory (so `$HOME/.config/fl2x` for POSIX platforms and `$LOCALAPPDATA/fl2x` on Windows). The file is named `fl2sitl.conf`.
 
-The following keys are recognised. Blank lines and lines starting with `;` or `#` are ignored.
+The following keys (*inter-alia*) are recognised. Blank lines and lines starting with `;` or `#` are ignored.
 
 * `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
 * `eeprom-path` : The path to find eeproms.
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
 * `simport` : The UDP port for the emulated X-Plane protocol. The default is 49000, which is what the SITL expects.
+* `failmode` : How to treat failsafe, default is `ignore`; other options are `nopulse` (recommended) or a throttle value (in us), e.g. `800`.
+* `simip` : The name of the machine running `fl2sim`, e.g. `localhost`, `eeyore.daria.co.uk`, `::1`, `fe80::18b0:85ff:fe48:a70f`, `127.0.0.1`, i.e. a known host name, an IpV6 address or an IPv4 address.
 
 For example:
 
@@ -164,8 +166,11 @@ sitl = inav_6.1.0_SITL
 eeprom-path = $HOME/sitl-eeproms
 default-eeprom = fw-eeprom.bin
 
-#failmode = nopulse / ignore / Throttle value
-failmode = 800
+# failmode = nopulse / ignore / Throttle value (default is ignore)
+# failmode = 800
+# failmode = ignore
+
+failmode = nopulse
 
 # SITL dependent, alas
 simip = localhost
@@ -310,6 +315,10 @@ The INAV SITL runs out of the box on Linux (at least x86_64,ia-32, aarch64, risc
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
 The INAV SITL requires `gcc` for compilation.
+
+### TBD
+
+The handling of the configuration file is sub-optimal. It is not technically necessary to provide `simip`, as it can be evinced, and if `sitl` is not given (e.g. because the SITL is remote), then some other keys should not be ignored. These points will be addressed in a future version.
 
 ### FAQs
 
