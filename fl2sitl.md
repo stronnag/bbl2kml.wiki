@@ -152,7 +152,7 @@ The following keys are recognised. Blank lines and lines starting with `;` or `#
 * `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
 * `eeprom-path` : The path to find eeproms.
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
-* `simport` :
+* `simport` : The UDP port for the emulated X-Plane protocol. The default is 49000, which is what the SITL expects.
 
 For example:
 
@@ -179,7 +179,7 @@ Environment variables will be expanded for `sitl` and `eeprom-path` as required.
 
 ### SITL Configuration
 
-The SITL "eeprom" must be configured to support the replay requirement. As you can have multiple EEPROMS, you may wish to have a specific EEPROM for use with `fl2sitl`, as it requires specific settings that may not the compatible with other use cases (e.g. with a real TX or joystick.
+The SITL "eeprom" must be configured to support the replay requirement. As you can have multiple EEPROMS, you may wish to have a specific EEPROM for use with `fl2sitl`, as it requires specific settings that may not the compatible with other use cases (e.g. with a real TX or joystick).
 
 The following settings are known to work:
 
@@ -216,6 +216,24 @@ set init_gyro_cal = OFF
 ## In order for recovery from FAILSAFE to be recognised reliably
 set failsafe_stick_threshold = 0
 ```
+
+You can configure the SITL eeprom with the INAV Configurator, or via the CLI using mwp's `cliterm`  or other any IP "telnet" like tool, e.g.:
+
+```
+# In one shell terminal (tab)
+$ inav_6.1.0_SITL --path $HOME/sitl-eeproms/fw-eeprom.bin
+# In a second shell terminal (tab)
+# cliterm -d tcp://localhost:5760
+# Or, if you don't use mwptools
+### netcat
+# nc localhost 5760
+### or even telnet
+$ telnet localhost 5760
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+```
+In the latter two cases (`nc`, `telnet`) or similar, you will need to type `#` and `Enter` to get to the SITL CLI.
 
 Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RX default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
 
