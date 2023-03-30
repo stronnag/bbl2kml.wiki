@@ -149,7 +149,7 @@ The configuration file should be in the OS specific canonical directory for user
 
 The following keys (*inter-alia*) are recognised. Blank lines and lines starting with `;` or `#` are ignored.
 
-* `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`. If the `sitl` key is not present, all other keys are ignored.
+* `sitl` : The SITL to run. If no path component is given, `fl2sitl` assumes it may be found on `$PATH`.
 * `eeprom-path` : The path to find eeproms.
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
 * `simport` : The UDP port for the emulated X-Plane protocol. The default is 49000, which is what the SITL expects.
@@ -308,6 +308,66 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-03-28)
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) | Built on Arch, gcc 12.2 |
 | [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) | Built on Windows 10, gcc 11.3 |
 
+## Remote operation
+
+It is not necessary to run `fl2sitm` and `inav_6.1.0_SITL` on the same machine. In the example below we run `fl2sitm` on host `eeyore` and `inav_6.1.0_SITL` on host `wol`. `##<n>##` indicates a note expanded later.
+
+### `fl2sitl` host
+
+```
+[jrh@eeyore]$ fl2sitl --verbose 3  --nostart /t/inav-contrib/logfs.TXT                ##<1>##
+Flight   :  on 2019-02-08 15:21:13
+Firmware : INAV 2.1.0 (7bdd5967e) OMNIBUSF4V3 of Jan 22 2019 09:39:17
+Size     : 32.03 MB
+Log      : logfs.TXT / 1
+[fl2sitm] 11:34:19.594859 Conf = {sitl:inav_6.1.0_SITL ip:localhost port: path:$HOME/sitl-eeproms eeprom:fw-eeprom.bin mintime:100 failmode:53456}
+...
+[fl2sitm] 11:35:49.596537 Got connection [aaaa:bbbb:cccc:0:eeee:ffff:cccc:eeee]:49469 ##<2>##
+...
+[fl2sitm] 11:35:51.763916 RC init done                                                ##<3>##
+...
+[fl2sitm] 11:35:55.388629 ** Ready to arm (Press 'A' to arm) **
+...
+[fl2sitm] 11:36:01.777696 Armed
+[fl2sitm] 11:36:01.777765 Mode change <> => <Angle>
+...
+[fl2sitm] 11:36:11.781475 Stats 20s: Tx: 173 RSSI 37 Stats 172 (0)
+[fl2sitm] 11:36:11.804217 Quit                                                        ##<4>##
+[fl2sitm] 11:36:11.804238 Disarming ...
+[fl2sitm] 11:36:11.804253 DisArming on chan 10 at 1002
+[fl2sitm] 11:36:16.805048 Cleanup ...
+[fl2sitm] 11:36:19.305644 Done
+```
+
+### `inav_6.1.0_SITL` host
+
+```
+#  Starting the SITL on "wol" .... with "sim" running on "eeyore"                     ##<5>##
+jrh@wol]$ inav_6.1.0_SITL --path ~/sitl-eeproms/fw-eeprom.bin --simip eeyore --sim xp
+INAV 6.1.0 SITL
+[SYSTEM] Init...
+[SIM] Waiting for connection...
+[SOCKET] xplane address = [2a02:8010:6287:0:18b0:85ff:fe48:a70f]:49000, fd=3
+[SIM] Connection with X-Plane successfully established.
+[EEPROM] Loaded '/home/jrh/sitl-eeproms/fw-eeprom.bin' (32768 of 32768 bytes)
+[SOCKET] Bind TCP :: port 5760 to UART1
+[SOCKET] Bind TCP :: port 5761 to UART2
+[SOCKET] aaaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb connected to UART2                   ##<6>##
+[SOCKET] aaaa:bbbb:cccc:dddd:eeee:ffff:aaaa:bbbb disconnected from UART2              ##<7>##
+```
+
+### Notes
+
+IP addresses obfuscated.
+
+1. Use `--nositl` so no local SITL is started
+2. A connection (X-Plane UDP) is instigated from the remote SITL
+3. Initialised, user ready to "Arm"
+4. RX/TX stats confirm normal operation
+5. Start the remote SITL with the `sim` `xp` (X-Plane protocol) and the name (or IP) for the "simulator" (fl2sitl) host (`eeyore`).
+6. `fl2sitl` has connected its TX to UART2
+7. (some time later). `fl2sitl` disconnected the TX from UART2 as part of its shutdown.
+
 ## Other Notes
 
 The INAV SITL runs out of the box on Linux (at least x86_64,ia-32, aarch64, riscv64) as well as FreeBSD and Windows (only tested on amd64).
@@ -315,10 +375,6 @@ The INAV SITL runs out of the box on Linux (at least x86_64,ia-32, aarch64, risc
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
 The INAV SITL requires `gcc` for compilation.
-
-### TBD
-
-The handling of the configuration file is sub-optimal. It is not technically necessary to provide `simip`, as it can be evinced, and if `sitl` is not given (e.g. because the SITL is remote), then some other keys should not be ignored. These points will be addressed in a future version.
 
 ### FAQs
 
