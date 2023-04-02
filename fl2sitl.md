@@ -297,7 +297,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-03-28)
+Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-02)
 
 | OS / Arch | Notes |
 | --------- | ----- |
