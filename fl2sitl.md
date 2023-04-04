@@ -24,8 +24,10 @@ This is described in [some more detail](#runtime-behaviours) later.
 * The name of a BBL file
 
 ```
-$ fl2sitl --help
+$ fl2sitl -help
 Usage of fl2sitl [options] file...
+  -auto-arm
+    	Arm as soon as ready (vice manaully)
   -eeprom string
     	EEprom name
   -index int
@@ -48,6 +50,8 @@ Usage of fl2sitl [options] file...
     	Verbosity
   -version
     	Just show version
+
+fl2sitl 1.0.9 commit:470b983
 ```
 
 Please note that:
@@ -57,6 +61,7 @@ Please note that:
   - `-index` is required for BBL files containing multiple logs
   - `-verbose` sets the amount of status / logging / debug information provided. Unless you're investigating a problem the default of 0 will suffice, otherwise 3 is useful.
   - `-mission` and `-mission-index` will load a (multi) mission into the SITL.
+  - `-auto-arm` arms the SITL FC as soon as it is ready (vice waiting for user interaction).
   - The IP settings are the SITL defaults.
 
 `fl2sitl` opens the Xplane protocol UDP port and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
@@ -73,7 +78,7 @@ Once executed, `fl2sitl`
 * Starts the BBL reader
 * Obtains switch settings from the SITL FC
 * Waits the SITL FC to be ready to arm
-* Prompts the user to arm the SITL FC
+* Prompts the user to arm the SITL FC, unless `-auto-arm` is specified, in which case the FC is armed with user intervention.
 * Once the SITL FC is armed:
   - Updates the SITL with sensor data from the BBL
   - Updates the MSP-RX with stick data
