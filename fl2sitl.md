@@ -64,7 +64,7 @@ Please note that:
   - `-auto-arm` arms the SITL FC as soon as it is ready (vice waiting for user interaction).
   - The IP settings are the SITL defaults.
 
-`fl2sitl` opens the Xplane protocol UDP port and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
+`fl2sitl` opens the X-Plane protocol UDP port `[::]:49000` and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
 
 ## Runtime behaviours
 
@@ -72,7 +72,7 @@ Please note that:
 
 Once executed, `fl2sitl`
 
-* Creates the Xplane protocol socket
+* Creates the X-Plane protocol socket
 * Invokes `INAV_SITL` with parameters from the [configuration file](#configuration).
 * Creates the `MSP-RX` TCP socket (`UART2`)
 * Starts the BBL reader
@@ -159,7 +159,7 @@ The following keys (*inter-alia*) are recognised. Blank lines and lines starting
 * `default-eeprom` : The default eeprom to use (if `--eeprom` is not given)
 * `simport` : The UDP port for the emulated X-Plane protocol. The default is 49000, which is what the SITL expects.
 * `failmode` : How to treat failsafe, default is `ignore`; other options are `nopulse` (recommended) or a throttle value (in us), e.g. `800`.
-* `simip` : The name of the machine running `fl2sim`, e.g. `localhost`, `eeyore.daria.co.uk`, `::1`, `fe80::18b0:85ff:fe48:a70f`, `127.0.0.1`, i.e. a known host name, an IpV6 address or an IPv4 address.
+* `simip` : The name of the machine running `fl2sim`, e.g. `localhost`, `eeyore.daria.co.uk`, `::1`, `fe80::18b0:85ff:fe48:a70f`, `127.0.0.1`, i.e. a known host name, an IPv6 address or an IPv4 address.
 
 For example:
 
@@ -177,12 +177,7 @@ default-eeprom = fw-eeprom.bin
 
 failmode = nopulse
 
-# SITL dependent, alas
 simip = localhost
-
-# For older SITL versions, you need instead:
-#simport = 49000
-#simip=127.0.0.1
 ```
 
 Environment variables will be expanded for `sitl` and `eeprom-path` as required.
@@ -243,7 +238,7 @@ Trying ::1...
 Connected to localhost.
 Escape character is '^]'.
 ```
-In the latter two cases (`nc`, `telnet`) or similar, you will need to type `#` and `Enter` to get to the SITL CLI.
+In the case of (`nc`, `telnet`) or similar, you will need to type `#` and `Enter` to get to the SITL CLI, `cliterm` does this automagically.
 
 Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RX default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
 
