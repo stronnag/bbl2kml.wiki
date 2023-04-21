@@ -320,7 +320,7 @@ Each archive contains, inter-alia:
 * `inav_6.1.0_SITL{.exe}` : The SITL executable
 * `ser2tcp{.exe}` : A serial to TCP bridge, suitable for using a real RX/TX with the SITL.
 
-Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `Ser2TCP{.exe}` distributed with the INAV Configurator.
+Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `[sS]er2TCP{.exe}` distributed with the INAV Configurator.
 
 ## Remote operation
 
