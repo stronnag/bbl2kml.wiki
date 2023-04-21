@@ -308,12 +308,19 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-15, `3f35503a`)
 | OS / Arch | Notes |
 | --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.zst) | Built on FreeBSD 13.2, gcc 12.2 |
-| [Linux / aarch64](assets/SITLs/linux/aarch64/inav_6.1.0_SITL.zst) | Built on Arch, gcc 12.2 |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.zst) | Built on Debian 11, gcc 10.2 |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.zst) | Built on Debian 11, gcc 10.2 |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.zst) | Built on Arch, gcc 12.2 |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 12.2 |
+| [Linux / arm64](assets/SITLs/linux/arm64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
 | [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.w64.zip) | Built on Windows 10, gcc 11.3 |
+
+Each archive contains, inter-alia:
+
+* `inav_6.1.0_SITL{.exe}` : The SITL executable
+* `ser2tcp{.exe}` : A serial to TCP bridge, suitable for using a real RX/TX with the SITL.
+
+Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `Ser2TCP{.exe}` distributed with the INAV Configurator.
 
 ## Remote operation
 
