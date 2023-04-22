@@ -24,7 +24,7 @@ This is described in [some more detail](#runtime-behaviours) later.
 * The name of a BBL file
 
 ```
-$ fl2sitl --help
+$ fl2sitl
 Usage of fl2sitl [options] file...
   -auto-arm
     	Arm as soon as ready (vice manaully)
@@ -36,6 +36,8 @@ Usage of fl2sitl [options] file...
     	Sampling Interval (ms) (default 100)
   -listen string
     	Listening port (default ":49000")
+  -minimal
+    	Don't read a BBL
   -mission string
     	Optional mission file name
   -mission-index int
@@ -53,7 +55,7 @@ Usage of fl2sitl [options] file...
   -version
     	Just show version
 
-fl2sitl 1.0.10 commit:1954efa
+fl2sitl 1.0.11 commit:df26c7f
 ```
 
 Please note that:
@@ -65,6 +67,7 @@ Please note that:
   - `-mission` and `-mission-index` will load a (multi) mission into the SITL.
   - `-auto-arm` arms the SITL FC as soon as it is ready (vice waiting for user interaction).
   - The IP settings are the SITL defaults.
+  - `--minimal` just prepares the X-Plane socket and, on connection, returns quiescent data. The SITL is not started, and no TX is emulated. It is intended for use with the INAV Configurator "SITL" option.
 
 `fl2sitl` opens the X-Plane protocol UDP port `[::]:49000` and starts the `INAV_SITL`, with default SITL settings from the [configuration file](#configuration).
 
@@ -321,6 +324,42 @@ Each archive contains, inter-alia:
 * `ser2tcp{.exe}` : A serial to TCP bridge, suitable for using a real RX/TX with the SITL.
 
 Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `[sS]er2TCP{.exe}` distributed with the INAV Configurator.
+e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
+
+* `cp ser2tcp /opt/inav/inav-configurator/resources/sitl/linux/ser2TCP`
+* `cp inav_6.1.0_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL`
+* `cd /opt/inav/inav-configurator/resources/sitl/linux && rm -f Ser2TCP && ln ser2TCP Ser2TCP`
+
+Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `--simport 49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
+
+For example, real IBUS RX connected to a USB-TTL device ("CP2102 USB to UART Bridge Controller" on `/dev/ttyUSB0`.
+
+```
+NAV 6.1.0 SITL
+[SYSTEM] Init...
+[SIM] Waiting for connection...
+[SOCKET] xplane address = 127.0.0.1:49000, fd=6
+[SIM] Connection with X-Plane successfully established.
+[EEPROM] Loaded '/home/jrh/.config/inav-configurator/Default/standard-x-plane.bin' (32768 of 32768 bytes)
+[SOCKET] Bind TCP :: port 5760 to UART1
+[SOCKET] Bind TCP :: port 5761 to UART2
+[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
+[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
+[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
+[SOCKET] Bind TCP :: port 5762 to UART3
+[SOCKET] ::ffff:127.0.0.1 connected to UART3
+[Serial2TCP] [ser2tcp] connected /dev/ttyUSB0 127.0.0.1:5762
+```
+
+Note that it takes the SITL a second or two to open the required "serial" socket and the Configurator supplies the device description rather than a device node, which `ser2tcp` has to enumerate.
+
+In this instance, `ser2tcp` was invoked by the configurator as:
+
+```
+./resources/sitl/linux/ser2TCP --comport=CP2102 USB to UART Bridge Controller --baudrate=115200 --stopbits=One --parity=None --ip=127.0.0.1 --tcpport=5762
+```
+
+i.e. it uses IPv4 and runs from the Configurator installed directory (as installed above).
 
 ## Remote operation
 
