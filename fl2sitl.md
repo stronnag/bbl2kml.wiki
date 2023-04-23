@@ -2,7 +2,11 @@
 
 ## Overview
 
-`fl2sitl` is a "shim" that sits between a blackbox file / `blackbox_decode` and the INAV SITL (Software In The Loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
+`fl2sitl` is a simple simulator that can be used with the INAV SITL (Software in the loop) and other tools (INAV Configurator, mwp etc.).
+
+* `fl2sitl` may be used as a minimal quietest simulator to unlock the full potential of the SITL (`fl2sitl --minimal`), e.g. to use a physical RX/TX.
+
+* `fl2sitl` is also a "shim" that can sit between a blackbox file / `blackbox_decode` and the INAV SITL (Software In The Loop) desktop application. This allows blackbox logs to be replayed into the INAV SITL for visualisation or investigation.
 
 Tools such as:
 * [mwp](https://github.com/stronnag/mwptools) (Somewhat pointless as **mwp** provides somewhat better BBL visualisation directly)
