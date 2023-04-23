@@ -26,7 +26,7 @@ Note also that as the BBL visualisation is driven by the SITL, it is necessary f
 **fl2sitl** is a terminal / command line application. It must be run from a shell terminal (`*sh` on POSIX platforms,  `cmd` or `powershell` on Windows). It requires:
 
 * A [configuration file](#configuration)
-* The name of a BBL file
+* The name of a BBL file, unless invoked with `--minimal`
 
 ```
 $ fl2sitl
@@ -428,11 +428,11 @@ IP addresses obfuscated.
 
 ## Other Notes
 
-The INAV SITL runs out of the box on Linux (at least x86_64,ia-32, aarch64, riscv64) as well as FreeBSD and Windows (only tested on amd64).
+The INAV SITL runs out of the box on Linux (at least x86_64, ia-32, aarch64, riscv64) as well as FreeBSD and Windows (only tested on amd64).
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL requires `gcc` for compilation.
+The INAV SITL requires `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows.
 
 ### FAQs
 
