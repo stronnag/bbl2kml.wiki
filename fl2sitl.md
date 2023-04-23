@@ -313,7 +313,8 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-22, `2d7a057d`)
+Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-23, `INAV v6.1.0 SITL (2a696f29)`)
+
 | OS / Arch | Notes |
 | --------- | ----- |
 | [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 13.0.1 |
@@ -326,7 +327,7 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-22, `2
 Each archive contains, inter-alia:
 
 * `inav_6.1.0_SITL{.exe}` : The SITL executable
-* `ser2tcp{.exe}` : A serial to TCP bridge, suitable for using a real RX/TX with the SITL.
+* `ser2tcp{.exe}` : A [serial to TCP bridge](https://github.com/stronnag/bbl2kml/tree/master/tools/ser2tcp), suitable for using a real RX/TX with the SITL.
 
 Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `[sS]er2TCP{.exe}` distributed with the INAV Configurator.
 e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
