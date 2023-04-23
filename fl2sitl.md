@@ -316,7 +316,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-22, `2d7a057d`)
 | OS / Arch | Notes |
 | --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 12.2 |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 13.0.1 |
 | [Linux / arm64](assets/SITLs/linux/arm64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
 | [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
 | [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
