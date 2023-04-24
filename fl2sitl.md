@@ -341,31 +341,28 @@ Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator
 For example, real IBUS RX connected to a USB-TTL device ("CP2102 USB to UART Bridge Controller" on `/dev/ttyUSB0`.
 
 ```
-NAV 6.1.0 SITL
+INAV 6.1.0 SITL
 [SYSTEM] Init...
 [SIM] Waiting for connection...
-[SOCKET] xplane address = 127.0.0.1:49000, fd=6
+[SOCKET] xplane address = [::1]:49001, fd=6
 [SIM] Connection with X-Plane successfully established.
 [EEPROM] Loaded '/home/jrh/.config/inav-configurator/Default/standard-x-plane.bin' (32768 of 32768 bytes)
 [SOCKET] Bind TCP :: port 5760 to UART1
 [SOCKET] Bind TCP :: port 5761 to UART2
-[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
-[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
-[Serial2TCP] Connect failed: dial tcp 127.0.0.1:5762: connect: connection refused
 [SOCKET] Bind TCP :: port 5762 to UART3
-[SOCKET] ::ffff:127.0.0.1 connected to UART3
-[Serial2TCP] [ser2tcp] connected /dev/ttyUSB0 127.0.0.1:5762
+[Serial2TCP] Connect /dev/ttyUSB0 to [::1]:5762
+[SOCKET] ::1 connected to UART3
 ```
 
-Note that it takes the SITL a second or two to open the required "serial" socket and the Configurator supplies the device description rather than a device node, which `ser2tcp` has to enumerate.
+Note that it may take the SITL a second or two to open the required "serial" socket and the Configurator supplies the device description rather than a device node, which `ser2tcp` has to enumerate.
 
 In this instance, `ser2tcp` was invoked by the configurator as:
 
 ```
-./resources/sitl/linux/ser2TCP --comport=CP2102 USB to UART Bridge Controller --baudrate=115200 --stopbits=One --parity=None --ip=127.0.0.1 --tcpport=5762
+./resources/sitl/linux/ser2TCP --comport=CP2102 USB to UART Bridge Controller --baudrate=115200 --stopbits=One --parity=None --ip=localhost --tcpport=5762
 ```
 
-i.e. it uses IPv4 and runs from the Configurator installed directory (as installed above).
+i.e. it runs from the Configurator installed directory (as installed above), the updates `ser2tcp` resolves the device description to a device node.
 
 ## Remote operation
 
