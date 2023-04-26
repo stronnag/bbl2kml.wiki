@@ -323,7 +323,7 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-04-26, `I
 | [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
 | [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.zip) | Built on Windows 10, gcc 11.3 |
-| [MacOSX / amd64](assets/SITLs/macos/inav_6.1.0_SITL.tar.gz) | Built on MacOSX 10.15.7, gcc 11.3 |
+| [MacOSX / amd64](assets/SITLs/macos/inav_6.1.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
 
 Note that the MacOSX version is experimental / unstable; it will not arm due to invalid settings.
 
