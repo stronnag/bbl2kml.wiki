@@ -330,7 +330,7 @@ Note that the MacOSX version is experimental / unstable; it will not arm due to 
 Each archive contains, inter-alia:
 
 * `inav_6.1.0_SITL{.exe}` : The SITL executable
-* `ser2tcp{.exe}` : A [serial to TCP bridge](https://github.com/stronnag/bbl2kml/tree/master/tools/ser2tcp), suitable for using a real RX/TX with the SITL. The examples shipped here are the Rust versions.
+* `ser2tcp{.exe}` : A [serial to TCP bridge](https://github.com/stronnag/bbl2kml/tree/master/tools/ser2tcp), suitable for using a real RX/TX with the SITL. The examples shipped here are the 'C' version on Linux and Rust elsewhere. Note also that setting bespoke baud-rates is only implemented for Linux and Windows.
 
 Note that these files are "bug for bug" replacements for the older / less efficient `inav_SITL{.exe}` and `[sS]er2TCP{.exe}` distributed with the INAV Configurator.
 e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
