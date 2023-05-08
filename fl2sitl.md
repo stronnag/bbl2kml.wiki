@@ -313,7 +313,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-03, `INAV v6.1.0 SITL (d885e8a9f)`)
+Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `INAV v6.1.0 SITL (572b223bc)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
@@ -339,7 +339,7 @@ e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
 * `cp inav_6.1.0_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL`
 * `cd /opt/inav/inav-configurator/resources/sitl/linux && rm -f Ser2TCP && ln ser2TCP Ser2TCP`
 
-Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `--simport 49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
+Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
 
 For example, real IBUS RX connected to a USB-TTL device ("CP2102 USB to UART Bridge Controller" on `/dev/ttyUSB0`.
 
