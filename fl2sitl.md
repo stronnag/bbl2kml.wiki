@@ -433,10 +433,36 @@ The INAV SITL runs out of the box on Linux (at least x86_64, ia-32, aarch64, ris
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL requires `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows.
+The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows. On MacOS, the Apple provided "gcc" (which is really "clang") is used; however the linker does not provide the same options as the GNU linker, and the SITL cannot save settings correctly.
 
 ### FAQs
 
 * `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL. This should not happen with the SITLs provided above (`release_6.1.0` from 2023-03-28), now working on 2009 vintage ia32 Intel Atom N270 1.6GHz
 * Running a BBL with a mission, WP mode is never reported: Most likely you have failed to upload the mission into the SITL.
 * Running a BBL that includes FAILSAFE, the SITL never reports recovery. : Most likely you have not `set failsafe_stick_threshold = 0`. The BBL does not include the recovery stick movement.
+
+### Use with the INAV Configurator
+
+For INAV 6.1.0 and later, the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) provides a SITL tab and SITL connection option.
+
+* If no "Simulator" is chosen, runtime calibration will not complete.
+* If you wish to use a real TX/RX, then you need a serial to TCP bridge. At least on Linux, the supplied bridge may not work and may be replaced by the `ser2tcp` [from this archive](#images), following the instructions at the link.
+* If you use a 32bit OS (Linux, Windows), then the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) supplied 64bit binaries will not work. For Linux 32bit, they may be replaced by the binaries [from this archive](#images), following the instructions at the link.
+
+If you want to have the full SITL experience, and do not have the 'X-Plane' or 'RealFlight' applications, you can use `fl2sitl` to provide quiescent sensors without a BBL.
+
+Use the `--listen 49001` and `--minimal` options. If you wish to fake a location, `--rebase lat,lon`; for example:
+
+```
+fl2sitl -listen 49001 -minimal -rebase 35.76100,140.378945
+```
+
+Note it is necessary to use a "point" decimal separator, even in locales where "comma" is customary (Golang lack of numeric localisation, alas). It may also be necessary to use Arabic numerals, even in locales where Hindi numerals are customary.
+
+#### Configurator Setup SITL/fl2sitl/ser2tcp
+
+![Configurator setup](images/inav_sitl_setup.png)
+
+#### Configurator SITL Usage
+
+![Configurator SITL](images/inav_configurator.png)
