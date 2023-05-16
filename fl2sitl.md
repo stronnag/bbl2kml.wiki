@@ -319,13 +319,16 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 | --------- | ----- |
 | [FreeBSD / amd64](assets/SITLs/freebsd/inav_6.1.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 13.0.1 |
 | [Linux / arm64](assets/SITLs/linux/arm64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.tar.zst) | gcc 12, statically linked |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.tar.zst) | Built on Debian 11, gcc 10.2 |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_6.1.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_6.1.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_6.1.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
 | [Windows / amd64](assets/SITLs/windows/inav_6.1.0_SITL.zip) | Built on Windows 10, gcc 11.3 |
 | [MacOSX / amd64](assets/SITLs/macos/inav_6.1.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
 
-Note that the MacOSX version is experimental / unstable; it will not arm due to invalid settings.
+Note:
+
+* The MacOSX version is experimental / unstable; it will not arm due to invalid settings.
+* Linux ia32/x86_64 builds are statically linked and have no dependencies.
 
 Each archive contains, inter-alia:
 
