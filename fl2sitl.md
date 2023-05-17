@@ -329,6 +329,8 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
+Executable SITL images for various OS (from INAV `master`, 2023-05-17, `INAV v7.0.0 SITL (ca2202ea)`)
+
 | OS / Arch | Notes |
 | --------- | ----- |
 | [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.0.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 13.0.1 |
