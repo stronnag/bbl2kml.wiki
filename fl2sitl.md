@@ -346,7 +346,7 @@ Note:
 * The MacOSX version is experimental / unstable; it will not arm due to invalid settings.
 * Linux ia32/x86_64 builds are statically linked and thus have no dependencies and should run on any distro.
 
-* The Configurator only supports SITL on Linux and Windows. For Linux ia32, it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. No solution is available for Windows ia32, as Cygwin32 is EOL / discontinued).
+* The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. See below for installation. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued).
 
 Each archive contains, inter-alia:
 
