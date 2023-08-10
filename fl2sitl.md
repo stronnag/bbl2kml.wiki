@@ -329,15 +329,15 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
-Executable SITL images for various OS (from INAV `master`, 2023-06-18, `INAV v7.0.0 SITL (ce4bac14)`)
+Executable SITL images for various OS (from INAV `master`, 2023-08-10, `INAV v7.0.0 SITL (83e631c4)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.0.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 13.0.1 |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.0.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 12.2.0 |
 | [Linux / arm64](assets/SITLs/linux/arm64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
 | [Linux / amd64](assets/SITLs/linux/amd64/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
 | [Linux / ia32](assets/SITLs/linux/ia32/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 13.1.1 |
 | [Windows / amd64](assets/SITLs/windows/inav_7.0.0_SITL.zip) | Built on Windows 10, gcc 11.3 |
 | [MacOSX / amd64](assets/SITLs/macos/inav_7.0.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
 
