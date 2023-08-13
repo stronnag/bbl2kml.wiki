@@ -17,7 +17,7 @@ may be used for visualisation.
 
 The INAV SITL has been merged for INAV 6.1 and is [well documented](https://github.com/iNavFlight/inav/tree/release_6.1.0/docs/SITL).
 
-Note also that as the BBL visualisation is driven by the SITL, it is necessary for the SITL to be provided with all the information it needs to 'fly' the vehicle effectively. For example, if the BBL contains a WP mission, the mission must be loaded into the SITL before the 'vehicle' is armed. This is described in [some more detail](#runtime-behaviours) later.
+Note also that as the BBL visualisation is driven by the SITL, it is necessary for the SITL to be provided with all the information it needs to 'fly' the vehicle effectively. For example, if the BBL contains a WP mission, the mission must be loaded into the SITL before the 'vehicle' is armed. This is described in [some more detail later](#runtime-behaviours).
 
 **Important** : As the SITL is being driven from a Blackbox log (with predetermined outcome), the need for a mission file for WP flights is significant; otherwise, once WP mode is commanded, the SITL FC will enter "missing mission" procedure (RTH), and then get confused as the sensors indicate a different outcome. It is possible to generate a reasonable representation of a missing mission file from a log via [log2mission](https://stronnag.github.io/bbl2kml/#log2mission).
 
@@ -329,7 +329,7 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
-Executable SITL images for various OS (from INAV `master`, 2023-08-10, `INAV v7.0.0 SITL (83e631c4)`)
+Executable SITL images for various OS (from INAV `master`, 2023-08-13, `INAV v7.0.0 SITL (7d84c641)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
