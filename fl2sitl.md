@@ -329,12 +329,12 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
-Executable SITL images for various OS (from INAV `master`, 2023-08-13, `INAV v7.0.0 SITL (7d84c641)`)
+Executable SITL images for various OS (from INAV `master`, 2023-08-17, `INAV v7.0.0 SITL (bef8acca5)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
 | [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.0.0_SITL.tar.zst) | Built on FreeBSD 13.2, gcc 12.2.0 |
-| [Linux / arm64](assets/SITLs/linux/arm64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 12.2 |
+| [Linux / arm64](assets/SITLs/linux/arm64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
 | [Linux / amd64](assets/SITLs/linux/amd64/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
 | [Linux / ia32](assets/SITLs/linux/ia32/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 13.1.1 |
