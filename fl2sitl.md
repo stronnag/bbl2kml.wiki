@@ -247,18 +247,18 @@ Escape character is '^]'.
 ```
 In the case of (`nc`, `telnet`) or similar, you will need to type `#` and `Enter` to get to the SITL CLI, `cliterm` does this automagically.
 
-Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RC default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
+Note that `fl2sitl` uses the receiver type and map as set in the SITL FC. If `ALLOW_BYPASS` is set , `fl2sitl` asserts full right rudder while arming.
 
-`fl2sitl` provides emulation for the following TX:
+`fl2sitl` provides emulation for the following RC control protocols:
 * MSP (default)
 * SBUS
 * IBUS
 * CRSF
 * JETIEXBUS
 
-The TX type is read from the SITL eeprom, as is the channel map. Please note that RX telemetry is not possible, as the SITL cannot by itself provide it (interaction with the RX is typically necesary). If you recompile the SITL with RX telemetry enabled, you may see the data from the FC on the UDP port equivalent to the RX serial port (e.g. UDP localhost:5762 for UART3).
+The RX type is read from the SITL eeprom, as is the channel map. Please note that RX telemetry is not possible, as the SITL cannot by itself provide it (interaction with the RX is typically necesary). If you recompile the SITL with RX telemetry enabled, you may see the data from the FC on the UDP port equivalent to the RX serial port (e.g. UDP localhost:5762 for UART3).
 
-Having the required modes set is important, as `fl2sitl` needs to send switch settings to the `inav_SITL` as flight modes (from the BBL) are transposed into switch settings (with are then sent to the SITL as `MSP RC` TX values).
+Having the required modes set in the SITL is important, as `fl2sitl` needs to send switch settings to the `inav_SITL` as flight modes (from the BBL) are transposed into switch settings (with are then sent to the SITL as `MSP RC` TX values), according to the modes defined for the SITL FC.
 
 ## Architecture
 
