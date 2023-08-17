@@ -84,19 +84,19 @@ Once executed, `fl2sitl`
 
 * Creates the X-Plane protocol socket
 * Invokes `INAV_SITL` with parameters from the [configuration file](#configuration).
-* Creates the `MSP-RX` TCP socket (`UART2`)
+* Creates the `MSP-RC` TCP socket (`UART2`)
 * Starts the BBL reader
 * Obtains switch settings from the SITL FC
 * Waits the SITL FC to be ready to arm
 * Prompts the user to arm the SITL FC, unless `-auto-arm` is specified, in which case the FC is armed with user intervention.
 * Once the SITL FC is armed:
   - Updates the SITL with sensor data from the BBL
-  - Updates the MSP-RX with stick data
-  - Updates the MSP-RX with RSSI
+  - Updates the MSP-RC with stick data
+  - Updates the MSP-RC with RSSI
 
 ### Visualisation or analysis tool
 
-Once the SITL is ready (MSP-RX is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevant mission is loaded into the 'SITL' via the SITL's UART1 MSP port, either with `-mission` or externally with `mwp` / `impload` / `INAVConfigurator` etc. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
+Once the SITL is ready (MSP-RC is running), but prior to arming the user should ensure the SITL has any additional data necessary to 'fly' the log. In particular, if the log includes waypoints, the relevant mission is loaded into the 'SITL' via the SITL's UART1 MSP port, either with `-mission` or externally with `mwp` / `impload` / `INAVConfigurator` etc. It is also possible to save missions to the SITL EEPROM and 'Load Mission from EEPROM'.
 
 ### Command Keys
 
@@ -247,7 +247,7 @@ Escape character is '^]'.
 ```
 In the case of (`nc`, `telnet`) or similar, you will need to type `#` and `Enter` to get to the SITL CLI, `cliterm` does this automagically.
 
-Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RX default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
+Note that `fl2sitl` uses `receiver_type = MSP` with a map of `AERT` (MSP RC default). `fl2sitl` assumes that `ALLOW_BYPASS` is set and asserts full right rudder while arming.
 
 `fl2sitl` provides emulation for the following TX:
 * MSP (default)
@@ -388,6 +388,8 @@ In this instance, `ser2tcp` was invoked by the configurator as:
 
 i.e. it runs from the Configurator installed directory (as installed above), the updates `ser2tcp` resolves the device description to a device node.
 
+Note that the configurator now invokes `ser2TCP` with the device node name (`/dev/ttyUSBx`) rather than the USB description.
+
 ## Remote operation
 
 It is not necessary to run `fl2sitm` and `inav_6.1.0_SITL` on the same machine. In the example below we run `fl2sitm` on host `eeyore` and `inav_6.1.0_SITL` on host `wol`. `##<n>##` indicates a note expanded later.
@@ -454,7 +456,7 @@ The INAV SITL runs out of the box on Linux (at least x86_64, ia-32, aarch64, ris
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows. On MacOS, the Apple provided "gcc" (which is really "clang") is used; however the linker does not provide the same options as the GNU linker, and the SITL cannot save settings correctly.
+The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows. On MacOS, the Apple provided "gcc" (which is really "clang") is used; however the MacOS linker does not provide the same options as the GNU linker, and the SITL cannot save settings correctly.
 
 ### FAQs
 
