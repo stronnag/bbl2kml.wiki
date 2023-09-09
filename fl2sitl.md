@@ -329,7 +329,7 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
-Executable SITL images for various OS (from INAV `master`, 2023-09-08, `INAV v7.0.0 SITL (cf12672c)`)
+Executable SITL images for various OS (from INAV `master`, 2023-09-09, `INAV 7.0.0 SITL (3a2412e5)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
@@ -337,7 +337,7 @@ Executable SITL images for various OS (from INAV `master`, 2023-09-08, `INAV v7.
 | [Linux / arm64](assets/SITLs/linux/arm64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
 | [Linux / amd64](assets/SITLs/linux/amd64/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
 | [Linux / ia32](assets/SITLs/linux/ia32/inav_7.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 13.1.1 |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.0.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
 | [Windows / amd64](assets/SITLs/windows/inav_7.0.0_SITL.zip) | Built on Windows 10, gcc 11.3 |
 | [MacOSX / amd64](assets/SITLs/macos/inav_7.0.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
 
