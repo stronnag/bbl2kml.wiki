@@ -343,7 +343,7 @@ Executable SITL images for various OS (from INAV `master`, 2023-09-09, `INAV 7.0
 
 Note:
 
-* The MacOSX version is experimental / unstable; it will not arm due to invalid settings.
+* The MacOSX INAV_SITL is experimental / unstable; it will not arm due to invalid settings. This is a MacOS issue that the INAV developers may not be able to workaround.
 * Linux ia32/x86_64 builds are statically linked and thus have no dependencies and should run on any distro.
 
 * The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. See below for installation. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued).
