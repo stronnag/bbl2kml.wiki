@@ -441,7 +441,7 @@ INAV 6.1.0 SITL
 
 IP addresses obfuscated.
 
-1. Use `--nositl` so no local SITL is started
+1. Use `--nostart` so no local SITL is started
 2. A connection (X-Plane UDP) is instigated from the remote SITL
 3. Initialised, user ready to "Arm"
 4. RX/TX stats confirm normal operation
