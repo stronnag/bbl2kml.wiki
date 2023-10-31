@@ -329,7 +329,7 @@ Executable SITL images for various OS (from INAV `release_6.1.0`, 2023-05-08, `I
 
 ### INAV 7.0.0
 
-Executable SITL images for various OS (from INAV `master`, 2023-09-09, `INAV 7.0.0 SITL (3a2412e5)`)
+Executable SITL images for various OS (from INAV `master`, 2023-10-31, `INAV 7.0.0 SITL (fdb61d3a)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
