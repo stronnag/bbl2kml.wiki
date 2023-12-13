@@ -313,19 +313,19 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-### INAV 8.0.0 (development branch)
+### INAV 7.1.0 (development branch)
 
-Executable SITL images for various OS (from INAV `master`, 2023-12-10, `INAV 8.0.0 SITL (48584fcb)`)
+Executable SITL images for various OS (from INAV `master`, 2023-12-13, `INAV 7.1.0 SITL (6749f7be)`)
 
 | OS / Arch | Notes |
 | --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_8.0.0_SITL.tar.zst) | Built on FreeBSD 14.0, gcc 13.2.1 |
-| [Linux / arm64](assets/SITLs/linux/arm64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.18, gcc 12.2, static |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
-| [Windows / amd64](assets/SITLs/windows/inav_8.0.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
-| [MacOSX / amd64](assets/SITLs/macos/inav_8.0.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.1.0_SITL.tar.zst) | Built on FreeBSD 14.0, gcc 13.2.1 |
+| [Linux / arm64](assets/SITLs/linux/arm64/inav_7.1.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_7.1.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_7.1.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.1.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
+| [Windows / amd64](assets/SITLs/windows/inav_7.1.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
+| [MacOSX / amd64](assets/SITLs/macos/inav_7.1.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
 
 INAV_SITL Notes:
 
@@ -342,7 +342,7 @@ Note that these files are "bug for bug" replacements for the perhaps older / les
 e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
 
 * `cp ser2tcp /opt/inav/inav-configurator/resources/sitl/linux/ser2TCP`
-* `cp inav_6.1.0_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL` (or inav_7.0.0_SITL if required)
+* `cp inav_6.1.0_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL` (or inav_x.y.z_SITL as required)
 * `cd /opt/inav/inav-configurator/resources/sitl/linux && rm -f Ser2TCP && ln ser2TCP Ser2TCP`
 
 Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
