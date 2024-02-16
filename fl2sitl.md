@@ -313,7 +313,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-### INAV 7.1.0 (development branch)
+### INAV 7.1.0 (release)
 
 Executable SITL images for various OS (from INAV `master`, 2023-12-13, `INAV 7.1.0 SITL (6749f7be)`)
 
