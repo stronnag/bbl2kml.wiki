@@ -220,8 +220,6 @@ set receiver_type = MSP
 set rssi_source = MSP
 set align_mag = CW270FLIP
 
-set nav_extra_arming_safety = ALLOW_BYPASS
-
 # After the first usage, this saves startup time (c. 15 seconds)
 set init_gyro_cal = OFF
 
@@ -313,9 +311,9 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ## Images
 
-### INAV 7.1.0 (release)
+### INAV 7.1.0
 
-Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `INAV 7.1.0 SITL (bc45aa74)`.
+Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `INAV 7.1.0 SITL (bc45aa74)`. Not the final release, but close enough.
 
 | OS / Arch | Notes |
 | --------- | ----- |
@@ -326,6 +324,22 @@ Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `I
 | [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.1.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
 | [Windows / amd64](assets/SITLs/windows/inav_7.1.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
 | [MacOSX / amd64](assets/SITLs/macos/inav_7.1.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
+
+
+### INAV 8.0.0 (master)
+
+Executable SITL images for various OS (from INAV `master`, 2024-04-01, `INAV 8.0.0 SITL (9f5119cc)`.
+
+| OS / Arch | Notes |
+| --------- | ----- |
+| [FreeBSD / amd64](assets/SITLs/freebsd/inav_8.0.0_SITL.tar.zst) | Built on FreeBSD 14.0, gcc 13.2.1 |
+| [Linux / arm64](assets/SITLs/linux/arm64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
+| [Linux / amd64](assets/SITLs/linux/amd64/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
+| [Linux / ia32](assets/SITLs/linux/ia32/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
+| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
+| [Windows / amd64](assets/SITLs/windows/inav_8.0.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
+| [MacOSX / amd64](assets/SITLs/macos/inav_8.0.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11
+
 
 INAV_SITL Notes:
 
