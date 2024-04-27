@@ -313,7 +313,7 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ### INAV 8.0.0 (master)
 
-Executable SITL images for various OS (from INAV `master`, 2024-04-01, `INAV 8.0.0 SITL (e0162ee8)`.
+Executable SITL images for various OS (from INAV `master`, 2024-04-27, `INAV 8.0.0 SITL (e92337a5)`. This does NOT include a standalone `ser2tcp` as this SITL includes this function.
 
 | OS / Arch | Notes |
 | --------- | ----- |
@@ -327,7 +327,7 @@ Executable SITL images for various OS (from INAV `master`, 2024-04-01, `INAV 8.0
 
 ### INAV 7.1.0
 
-Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `INAV 7.1.0 SITL (bc45aa74)`. Not the final release, but close enough.
+Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `INAV 7.1.0 SITL (bc45aa74)`. Not the final release, but close enough. This includes a standalone `ser2tcp`.
 
 | OS / Arch | Notes |
 | --------- | ----- |
@@ -342,21 +342,18 @@ Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `I
 
 INAV_SITL Notes:
 
-* The MacOSX INAV_SITL is experimental / unstable; it will not arm due to invalid settings. This is a MacOS issue that the INAV developers may not be able to workaround.
+* The MacOSX INAV_SITL is will not arm due to invalid settings. This is due to my ancient MacOS VM / compiler.
 * Linux ia32/x86_64 builds are statically linked and thus have no dependencies and should run on any distro.
 * The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. See below for installation. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued).
 
 Each archive contains, inter-alia:
 
 * `inav_X.Y.0_SITL{.exe}` : The SITL executable
-* `ser2tcp{.exe}` : A [serial to TCP bridge](https://github.com/stronnag/bbl2kml/tree/master/tools/ser2tcp), suitable for using a real RX/TX with the SITL. The examples shipped here are the svelte 'C' versions.
 
-Note that these files are "bug for bug" replacements for the perhaps older / less efficient `inav_SITL{.exe}` and `[sS]er2TCP{.exe}` distributed with the INAV Configurator.
+Note that these files are "bug for bug" replacements for the perhaps older / less efficient `inav_SITL{.exe}` distributed with the INAV Configurator.
 e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
 
-* `cp ser2tcp /opt/inav/inav-configurator/resources/sitl/linux/ser2TCP`
-* `cp inav_6.1.0_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL` (or inav_x.y.z_SITL as required)
-* `cd /opt/inav/inav-configurator/resources/sitl/linux && rm -f Ser2TCP && ln ser2TCP Ser2TCP`
+* `cp inav_x.y.z_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL`
 
 Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
 
@@ -375,18 +372,6 @@ INAV 6.1.0 SITL
 [Serial2TCP] Connect /dev/ttyUSB0 to [::1]:5762
 [SOCKET] ::1 connected to UART3
 ```
-
-Note that it may take the SITL a second or two to open the required "serial" socket and the Configurator supplies the device description rather than a device node, which `ser2tcp` has to enumerate.
-
-In this instance, `ser2tcp` was invoked by the configurator as:
-
-```
-./resources/sitl/linux/ser2TCP --comport=CP2102 USB to UART Bridge Controller --baudrate=115200 --stopbits=One --parity=None --ip=localhost --tcpport=5762
-```
-
-i.e. it runs from the Configurator installed directory (as installed above), the updates `ser2tcp` resolves the device description to a device node.
-
-Note that the configurator now invokes `ser2TCP` with the device node name (`/dev/ttyUSBx`) rather than the USB description.
 
 ## Remote operation
 
@@ -467,7 +452,6 @@ The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provi
 For INAV 6.1.0 and later, the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) provides a SITL tab and SITL connection option.
 
 * If no "Simulator" is chosen, runtime calibration will not complete.
-* If you wish to use a real TX/RX, then you need a serial to TCP bridge. At least on Linux, the supplied bridge may not work and may be replaced by the `ser2tcp` [from this archive](#images), following the instructions at the link.
 * If you use a 32bit OS (Linux, Windows), then the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) supplied 64bit binaries will not work. For Linux 32bit, they may be replaced by the binaries [from this archive](#images), following the instructions at the link.
 
 If you want to have the full SITL experience, and do not have the 'X-Plane' or 'RealFlight' applications, you can use `fl2sitl` to provide quiescent sensors without a BBL.
@@ -479,10 +463,6 @@ fl2sitl -listen 49001 -minimal -rebase 35.76100,140.378945
 ```
 
 Note it is necessary to use a "point" decimal separator, even in locales where "comma" is customary (Golang lack of numeric localisation, alas). It may also be necessary to use Arabic numerals, even in locales where Hindi numerals are customary.
-
-#### Configurator Setup SITL/fl2sitl/ser2tcp
-
-![Configurator setup](images/inav_sitl_setup.png)
 
 #### Configurator SITL Usage
 
