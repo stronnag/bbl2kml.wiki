@@ -2,7 +2,7 @@
 
 ## Overview
 
-`fl2sitl` is a simple simulator that can be used with the INAV SITL (Software in the loop) and other tools (INAV Configurator, mwp etc.).
+`fl2sitl` is a simple simulator that can be used with the INAV SITL (Software in the loop) and other tools (INAV Configurator, [mwp](https://github.com/stronnag/mwptools) etc.).
 
 * `fl2sitl` may be used as a minimal quiescent simulator to unlock the full potential of the SITL (`fl2sitl --minimal`), e.g. to use a physical RX/TX.
 
@@ -309,53 +309,17 @@ From version 1.0.7, `fl2sitl` is released as part of the `bbl2kml` project. Prio
 
 ![End](images/end_sitl.png)
 
-## Images
+## SITL Images
 
-### INAV 8.0.0 (master)
+You can obtain SITL images from INAV CI (Continuous Integration) on the INAV Github, for common platforms / architecture.
 
-Executable SITL images for various OS (from INAV `master`, 2024-04-27, `INAV 8.0.0 SITL (e92337a5)`. This does NOT include a standalone `ser2tcp` as this SITL includes this function.
+For other architectures (Linux  on ia32, aarch64, riscv64 or FreeBSD it is necessary to build your own SITL. This is trivial for POSIX compliant platforms.
 
-| OS / Arch | Notes |
-| --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_8.0.0_SITL.tar.zst) | Built on FreeBSD 14.0, gcc 13.2.1 |
-| [Linux / arm64](assets/SITLs/linux/arm64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_8.0.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_8.0.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
-| [Windows / amd64](assets/SITLs/windows/inav_8.0.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
-| [MacOSX / amd64](assets/SITLs/macos/inav_8.0.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11
+### INAV_SITL Miscellaneous Notes:
 
-### INAV 7.1.0
+* The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued). For other platforms, you can build your own SITL.
 
-Executable SITL images for various OS (from INAV `release_7.1.0`, 2024-03-11, `INAV 7.1.0 SITL (bc45aa74)`. Not the final release, but close enough. This includes a standalone `ser2tcp`.
-
-| OS / Arch | Notes |
-| --------- | ----- |
-| [FreeBSD / amd64](assets/SITLs/freebsd/inav_7.1.0_SITL.tar.zst) | Built on FreeBSD 14.0, gcc 13.2.1 |
-| [Linux / arm64](assets/SITLs/linux/arm64/inav_7.1.0_SITL.tar.zst) | Built on Arch, gcc 12.1 |
-| [Linux / amd64](assets/SITLs/linux/amd64/inav_7.1.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
-| [Linux / ia32](assets/SITLs/linux/ia32/inav_7.1.0_SITL.tar.zst) | Built on Alpine 3.19, gcc 13.2.1, static |
-| [Linux / riscv64](assets/SITLs/linux/riscv64/inav_7.1.0_SITL.tar.zst) | Built on Arch, gcc 13.2.1 |
-| [Windows / amd64](assets/SITLs/windows/inav_7.1.0_SITL.zip) | Built on Windows 10, gcc 11.4 |
-| [MacOSX / amd64](assets/SITLs/macos/inav_7.1.0_SITL.tar.zst) | Built on MacOSX 10.15.7, gcc 11.3 |
-
-
-INAV_SITL Notes:
-
-* The MacOSX INAV_SITL is will not arm due to invalid settings. This is due to my ancient MacOS VM / compiler.
-* Linux ia32/x86_64 builds are statically linked and thus have no dependencies and should run on any distro.
-* The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. See below for installation. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued).
-
-Each archive contains, inter-alia:
-
-* `inav_X.Y.0_SITL{.exe}` : The SITL executable
-
-Note that these files are "bug for bug" replacements for the perhaps older / less efficient `inav_SITL{.exe}` distributed with the INAV Configurator.
-e.g. (Configurator installed in `/opt/inav/inav-configurator/`:
-
-* `cp inav_x.y.z_SITL /opt/inav/inav-configurator/resources/sitl/linux/inav_SITL`
-
-Then run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
+Run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator SITL tab, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
 
 For example, real IBUS RX connected to a USB-TTL device ("CP2102 USB to UART Bridge Controller" on `/dev/ttyUSB0`.
 
@@ -439,11 +403,11 @@ The INAV SITL runs out of the box on Linux (at least x86_64, ia-32, aarch64, ris
 
 `fl2sitl` will run on any OS / hardware for which there is a [Golang (cross) compiler](https://gist.github.com/asukakenji/f15ba7e588ac42795f421b48b8aede63).
 
-The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows. On MacOS, the Apple provided "gcc" (which is really "clang") is used; however the MacOS linker does not provide the same options as the GNU linker, and the SITL cannot save settings correctly.
+The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provides a POSIX / BSD Socket API. Cygwin is used on Windows.
 
 ### FAQs
 
-* `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL. This should not happen with the SITLs provided above (`release_6.1.0` from 2023-03-28), now working on 2009 vintage ia32 Intel Atom N270 1.6GHz
+* `fl2sitl` never reaches "Ready to Arm" : With `-verbose 3` you will probably see that the arming flags are stuck on `0x420`, which means "Overload". Your CPU is too weak to run the SITL. This should not happen with the modern SITLs (`release_6.1.0` from 2023-03-28 and later), which works on a 2009 vintage ia32 Intel Atom N270 1.6GHz
 * Running a BBL with a mission, WP mode is never reported: Most likely you have failed to upload the mission into the SITL.
 * Running a BBL that includes FAILSAFE, the SITL never reports recovery. : Most likely you have not `set failsafe_stick_threshold = 0`. The BBL does not include the recovery stick movement.
 
