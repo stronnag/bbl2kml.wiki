@@ -21,6 +21,8 @@ Note also that as the BBL visualisation is driven by the SITL, it is necessary f
 
 **Important** : As the SITL is being driven from a Blackbox log (with predetermined outcome), the need for a mission file for WP flights is significant; otherwise, once WP mode is commanded, the SITL FC will enter "missing mission" procedure (RTH), and then get confused as the sensors indicate a different outcome. It is possible to generate a reasonable representation of a missing mission file from a log via [log2mission](https://stronnag.github.io/bbl2kml/#log2mission).
 
+Note: In many of the examples that follow, `inav_6.1.0_SITL` is used as it was the current version at the time of writing. You should use the latest / appropriate version for your use case.
+
 ## Usage
 
 **fl2sitl** is a terminal / command line application. It must be run from a shell terminal (`*sh` on POSIX platforms,  `cmd` or `powershell` on Windows). It requires:
@@ -177,7 +179,8 @@ For example:
 $ cat $HOME/.config/fl2x/fl2sitl.conf
 # SITL-sim settings
 
-sitl = inav_6.1.0_SITL
+# inav_SITL is a link to inav_x.y.z_SITL
+sitl = inav_SITL
 eeprom-path = $HOME/sitl-eeproms
 default-eeprom = fw-eeprom.bin
 
@@ -315,9 +318,9 @@ You can obtain SITL images from INAV CI (Continuous Integration) on the INAV Git
 
 For other architectures (Linux  on ia32, aarch64, riscv64 or FreeBSD it is necessary to build your own SITL. This is trivial for POSIX compliant platforms.
 
-### INAV_SITL Miscellaneous Notes:
+### INAV_SITL Miscellaneous Notes (Configurator):
 
-* The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). For Linux IA32 (i586), it is necessary to use the binaries here above, as the official Configurator only ships 64bit SITLs. No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued). For other platforms, you can build your own SITL.
+* The Configurator only supports SITL on Linux and Windows on AMD64 (x86_64). No solution is available for Windows IA32, as Cygwin32 is EOL / discontinued). For other platforms, you can build your own SITL.
 
 Run `fl2sitl --minimal` to provide a minimal simulator, in the Configurator SITL tab, set the UDP port to `49000` (or add `-listen :49001` to the `fl2sitl` invocation). Once you have the eeprom (e.g. `$HOME/.config/inav-configurator/Default/standard-x-plane.bin` configured correctly (required port, serialrx and provider), you can run the SITL via the Configurator with a real RX/TX.
 
@@ -339,7 +342,7 @@ INAV 6.1.0 SITL
 
 ## Remote operation
 
-It is not necessary to run `fl2sitm` and `inav_6.1.0_SITL` on the same machine. In the example below we run `fl2sitm` on host `eeyore` and `inav_6.1.0_SITL` on host `wol`. `##<n>##` indicates a note expanded later.
+It is not necessary to run `fl2sitm` and `inav_SITL` on the same machine. In the example below we run `fl2sitm` on host `eeyore` and `inav_6.1.0_SITL` on host `wol`. `##<n>##` indicates a note expanded later.
 
 ### `fl2sitl` host
 
@@ -416,7 +419,7 @@ The INAV SITL prefers `gcc` / GNU linker for compilation and a `libc` that provi
 For INAV 6.1.0 and later, the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) provides a SITL tab and SITL connection option.
 
 * If no "Simulator" is chosen, runtime calibration will not complete.
-* If you use a 32bit OS (Linux, Windows), then the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) supplied 64bit binaries will not work. For Linux 32bit, they may be replaced by the binaries [from this archive](#images), following the instructions at the link.
+* If you use a 32bit OS (Linux, Windows), then the [INAV Configurator](https://github.com/iNavFlight/inav-configurator) supplied 64bit binaries will not work. Otherwise, build your own SITL.
 
 If you want to have the full SITL experience, and do not have the 'X-Plane' or 'RealFlight' applications, you can use `fl2sitl` to provide quiescent sensors without a BBL.
 
